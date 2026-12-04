@@ -86,29 +86,88 @@ const portfolioContent = {
       ]
     },
     {
-      "id": "5fa20fea-6568-46a4-90a5-28fb3935e9be",
+      "id": "1853f202-2f31-42f0-aa43-e44b7197e168",
       "category": "personal",
-      "name": "Sofa iphone content",
-      "cover": "4fb5f67d-56b0-4c2a-91a0-b6bee89b2590.webp",
+      "name": "VOSQ свитеры",
+      "cover": "c3e8df91-aec5-4089-a048-51a193c253ff.webp",
       "frames": [
-        "4fb5f67d-56b0-4c2a-91a0-b6bee89b2590.webp",
-        "30c859c4-b6a1-4ac9-abaa-625efb027888.webp",
-        "6eeab094-52b5-4696-96da-1d12ae2b7d90.webp",
-        "535da2b2-eb5d-4020-a116-b5867db92a24.webp",
-        "8a2d7eb8-0113-4319-a8b3-b6937a5b3d9a.webp",
-        "45241e4a-f21c-4e6d-b5e8-9be708702427.webp",
-        "0c302f7d-900a-4347-bc51-301e4527e1f1.webp",
-        "dfba431f-26cb-44b8-bb15-93444bdaf555.webp",
-        "ea3049e5-963b-4ded-ada4-c69edb5cee55.webp",
-        "23ff9537-ce8e-4448-90e5-645405c735c0.webp",
-        "913376f1-7d28-4cd9-8fee-b5c8d223f194.webp",
-        "e75fa340-6a8f-4399-b9e8-d59668f79c09.webp",
-        "3704ac9c-db0e-43af-8d4a-e796b2017bb1.webp",
-        "d0a8ced1-afc3-4b57-bab3-70933f4f8e83.webp",
-        "8423bdbe-749b-4f34-8305-6740030d154a.webp",
-        "2d78c902-2f24-4a2d-81ed-3e680afb1cdb.webp",
-        "b350ecc2-d2df-41a4-b40d-7a3b49e8caa1.webp",
-        "c12c6095-3833-4fc1-804b-1715c3c0d71f.webp"
+        "c3e8df91-aec5-4089-a048-51a193c253ff.webp",
+        "148d670b-7307-4e14-8cf7-958c7a1f992e.webp",
+        "225b2816-c8ac-4a6b-842d-b08b1dd2f20f.webp",
+        "116c3b83-5aa4-43d5-99e1-6d4c89de11ab.webp",
+        "04400e55-602a-4d43-99d6-2077b288d2eb.webp",
+        "81a9f7ec-cd55-420f-af07-5ad5d122fe6a.webp",
+        "9316888b-a70d-4303-8d2e-35d0e57eceac.webp",
+        "a3c78bd8-09d9-41e0-9a39-4f2418067a27.webp",
+        "258692be-6b16-487b-a5ae-8cbb008dcc8e.webp",
+        "ec8ba222-67e6-4475-a827-bd00c80c81bc.webp",
+        "90cdac6c-49f3-4c65-ad17-1c7ee8c24b22.webp",
+        "133d3f2f-e4f3-4ac7-bcf6-740e24a6829e.webp"
+      ]
+    },
+    {
+      "id": "77b790f9-49ad-49a4-ab3d-8fb12d9c058c",
+      "category": "personal",
+      "name": "Модельные тесты",
+      "cover": "5f50a2b8-f188-4ee5-8347-ccb34db8ee7d.webp",
+      "frames": [
+        "5f50a2b8-f188-4ee5-8347-ccb34db8ee7d.webp",
+        "e26aaf3f-7ae8-461c-9101-96eb4aef2ea5.webp",
+        "676600a6-b445-4fb0-a457-0067e20cc0ad.webp",
+        "aea3cf9a-0f05-44f9-a946-4f2c892b5976.webp",
+        "2d085bc0-1813-4b63-8334-757708030640.webp",
+        "83baeda7-306d-431d-8dd2-7496758497c4.webp",
+        "534bfe13-6ce3-421e-8a31-12e8166e2481.webp",
+        "3670bc5d-f6c5-4c31-b479-6bd01e1f382c.webp"
+      ]
+    },
+    {
+      "id": "6427e35c-b884-4c7f-b34f-9479cff5f06f",
+      "category": "editorial",
+      "name": "Ферма",
+      "cover": "e8f18f63-f5b4-436d-b364-0b5110941aa4.webp",
+      "frames": [
+        "e8f18f63-f5b4-436d-b364-0b5110941aa4.webp",
+        "e9de159a-d07c-4bee-baf8-57428e390e2e.webp",
+        "d98d4f02-43d7-4d66-a077-0a0018c84521.webp",
+        "8655daca-d8aa-4882-bc0a-6de7d5a86350.webp",
+        "121e6e87-ad00-49ee-9db0-a31116f02360.webp",
+        "cd52b3a7-e0b5-4edb-a70a-fe35aa1e9230.webp",
+        "2130334e-9fa5-4c6c-adae-1f8ae8805e1d.webp",
+        "e00f013d-797f-47be-894c-940bc8ca16bf.webp",
+        "6dce789a-6ba4-4216-96f7-7d6f2043e972.webp"
+      ]
+    },
+    {
+      "id": "b75e4770-0420-4009-baee-41ccf85dd007",
+      "category": "editorial",
+      "name": "VOSQ осенняя коллекция",
+      "cover": "f2b9c6d0-a602-4014-8b32-5439627d1ce6.webp",
+      "frames": [
+        "d39dd405-e693-40ad-9d0e-f7c25718b7f4.webp",
+        "35c8799a-d74f-402d-9f3e-e3fd38f88afb.webp",
+        "077ef2c7-e86e-421e-b3c4-abe337fbaadc.webp",
+        "7981913f-2d40-408d-9eaa-899dfffb2dcd.webp",
+        "e9b8e27d-b199-46a4-8089-1b59942b2d58.webp",
+        "91fa5c11-1a5b-4cde-bb21-3fe46cc1d586.webp",
+        "9b64367a-afb7-4045-a5fd-43aca85c3357.webp",
+        "09a9064a-6c40-42a8-a3f2-ead442015fdd.webp",
+        "d6b32a56-28fd-49be-85d1-a13dc38f69f4.webp",
+        "1aa2d9dc-2148-451e-9983-45e265fe0a62.webp",
+        "f2b9c6d0-a602-4014-8b32-5439627d1ce6.webp",
+        "91828c42-9bb9-4f2d-86d2-2cd12c5284d8.webp",
+        "08893859-ea06-49fc-9220-10cc0053dbc5.webp",
+        "3933d403-b832-430f-a0b3-7055e91f596e.webp",
+        "0dcafd4e-b297-41dc-b495-543e36e2ceac.webp",
+        "b32f0bd6-7fb4-4e2f-9ec0-51413ab04237.webp",
+        "64e1f4ec-6864-449a-a857-19774a16c1e2.webp",
+        "b82ba181-f303-4f94-90cf-991ceb71788f.webp",
+        "5405b499-abee-4579-b921-379e699ee61c.webp",
+        "42717edf-ec66-4da6-922f-b5d308c413ce.webp",
+        "0390ce52-3ed6-47a9-ad8b-4a73b9e3f108.webp",
+        "44a1d4d1-9dcb-4df8-8b3c-7b8a3f3245f5.webp",
+        "0fef7d3a-d180-4440-9c3b-4dd561826347.webp",
+        "ed7bdc81-4c5d-4182-b59f-0213eb69840a.webp"
       ]
     },
     {
@@ -137,7 +196,7 @@ const portfolioContent = {
       "id": "8b25b503-f721-47da-b1be-2d345a17ebea",
       "category": "cat-77770b81-2c6e-40a5-9afd-43d7113eb5d7",
       "name": "Бэк показа MALYGINA ALYONA",
-      "cover": "ece8a435-c25f-4295-8013-4f1c3666fce9.webp",
+      "cover": "00ded845-57df-4462-857a-c094b451a5d0.webp",
       "frames": [
         "4d9f77cb-b6e3-49e0-8699-566c400acbcd.webp",
         "ece8a435-c25f-4295-8013-4f1c3666fce9.webp",
@@ -182,7 +241,7 @@ const portfolioContent = {
       "id": "ad9da2dc-ac79-47ca-9114-2a0bb6fa9d5b",
       "category": "editorial",
       "name": "Водник х Пивзавод",
-      "cover": "7f02aadf-8ad5-4806-8b03-326192db2d3d.webp",
+      "cover": "04004dfb-caca-4fa1-9264-3215931f0263.webp",
       "frames": [
         "04004dfb-caca-4fa1-9264-3215931f0263.webp",
         "d559a900-f442-40a5-88e0-f5c53474829a.webp",
@@ -195,7 +254,7 @@ const portfolioContent = {
       "id": "6bbc093d-53bb-4afd-a02d-ec92ad167386",
       "category": "food",
       "name": "Olio кейтеринг",
-      "cover": "cfcb262b-d8a4-4d0e-a860-4fef98aebdc1.webp",
+      "cover": "bc58f1a8-af0a-4573-8640-d1436246f7e5.webp",
       "frames": [
         "08e46df9-2370-47cf-9489-8ea417df1427.webp",
         "bc58f1a8-af0a-4573-8640-d1436246f7e5.webp",
@@ -235,7 +294,7 @@ const portfolioContent = {
       "id": "11e647c3-a8ef-435b-80c0-4181b335731c",
       "category": "cat-77770b81-2c6e-40a5-9afd-43d7113eb5d7",
       "name": "roomi гастро-ужин",
-      "cover": "1c83b751-d1eb-46e7-be5d-5ce6f732c2b1.webp",
+      "cover": "f6f050cc-a875-44ac-990e-74f9625ad285.webp",
       "frames": [
         "1c83b751-d1eb-46e7-be5d-5ce6f732c2b1.webp",
         "ee6ecd3d-5ba2-4762-9684-c4ada4843cef.webp",
@@ -262,7 +321,7 @@ const portfolioContent = {
       "id": "85668c4f-21f3-4047-a666-af923954b2f2",
       "category": "personal",
       "name": "Модельные тесты ",
-      "cover": "afee8ba8-9c2b-4a76-a313-bb521fc9d831.webp",
+      "cover": "0af8624f-b7ff-4f5c-9143-557b8f96dd01.webp",
       "frames": [
         "afee8ba8-9c2b-4a76-a313-bb521fc9d831.webp",
         "811dcfca-61e5-4aa5-82e5-a5a5d250c0b5.webp",
@@ -279,26 +338,10 @@ const portfolioContent = {
       ]
     },
     {
-      "id": "77b790f9-49ad-49a4-ab3d-8fb12d9c058c",
-      "category": "personal",
-      "name": "Модельные тесты",
-      "cover": "5f50a2b8-f188-4ee5-8347-ccb34db8ee7d.webp",
-      "frames": [
-        "5f50a2b8-f188-4ee5-8347-ccb34db8ee7d.webp",
-        "e26aaf3f-7ae8-461c-9101-96eb4aef2ea5.webp",
-        "676600a6-b445-4fb0-a457-0067e20cc0ad.webp",
-        "aea3cf9a-0f05-44f9-a946-4f2c892b5976.webp",
-        "2d085bc0-1813-4b63-8334-757708030640.webp",
-        "83baeda7-306d-431d-8dd2-7496758497c4.webp",
-        "534bfe13-6ce3-421e-8a31-12e8166e2481.webp",
-        "3670bc5d-f6c5-4c31-b479-6bd01e1f382c.webp"
-      ]
-    },
-    {
       "id": "9bba22fe-d21c-43db-be86-aa12f3103bd9",
       "category": "personal",
       "name": "Снепы",
-      "cover": "cc88517c-7538-4ff4-be80-f60930e0e73e.webp",
+      "cover": "4609588d-1d4c-4b45-93d0-ac5922ee5a7f.webp",
       "frames": [
         "4609588d-1d4c-4b45-93d0-ac5922ee5a7f.webp",
         "cc88517c-7538-4ff4-be80-f60930e0e73e.webp",
@@ -313,7 +356,7 @@ const portfolioContent = {
       "id": "544c8d30-b874-4ec7-b6b2-d79f73a0734b",
       "category": "personal",
       "name": "Алена",
-      "cover": "266b9384-74e2-45f1-93e4-6518bbeab1e3.webp",
+      "cover": "8a2c9e0b-83c5-4456-96ed-c60a825eeaf2.webp",
       "frames": [
         "8a2c9e0b-83c5-4456-96ed-c60a825eeaf2.webp",
         "19745ada-7792-4839-a9dd-94b981e12c2f.webp",
@@ -327,7 +370,7 @@ const portfolioContent = {
       "id": "ca519a00-6fea-4f39-924f-873367c0bc5d",
       "category": "editorial",
       "name": "Grace&mila весна-лето 2026",
-      "cover": "22a62a35-7e4c-4c2b-bb83-de4bd06a2213.webp",
+      "cover": "4fd99043-003a-4d7b-80d7-1f07853516c3.webp",
       "frames": [
         "4fd99043-003a-4d7b-80d7-1f07853516c3.webp",
         "22a62a35-7e4c-4c2b-bb83-de4bd06a2213.webp",
@@ -356,7 +399,7 @@ const portfolioContent = {
       "id": "e494406d-90cf-4f5e-a27e-ae1579cacd31",
       "category": "personal",
       "name": "Алексей",
-      "cover": "1fe8c942-c9d0-40a3-86bc-4496589a382e.webp",
+      "cover": "0b2a1b9c-20e5-444d-a2e8-0a03b5503470.webp",
       "frames": [
         "1fe8c942-c9d0-40a3-86bc-4496589a382e.webp",
         "03e1b1a8-3ee2-47a0-ac34-761c3be59823.webp",
@@ -370,9 +413,197 @@ const portfolioContent = {
         "839332f1-e8e9-4ba9-929e-7f4021e7da81.webp",
         "49a93984-7113-471d-aab4-132717f75b4c.webp",
         "e62f92c8-798d-47d6-8b0e-d60b78d52873.webp",
-        "4526ce94-c39e-4e3c-87cb-7594d1580270.webp",
-        "dd33d5b7-84eb-43fa-a376-575dd4e144b0.webp",
-        "e67d573c-9d5b-415e-9a8c-642679ebb5bb.webp"
+        "e67d573c-9d5b-415e-9a8c-642679ebb5bb.webp",
+        "dd33d5b7-84eb-43fa-a376-575dd4e144b0.webp"
+      ]
+    },
+    {
+      "id": "5fa20fea-6568-46a4-90a5-28fb3935e9be",
+      "category": "personal",
+      "name": "Sofa iphone content",
+      "cover": "4fb5f67d-56b0-4c2a-91a0-b6bee89b2590.webp",
+      "frames": [
+        "4fb5f67d-56b0-4c2a-91a0-b6bee89b2590.webp",
+        "30c859c4-b6a1-4ac9-abaa-625efb027888.webp",
+        "6eeab094-52b5-4696-96da-1d12ae2b7d90.webp",
+        "535da2b2-eb5d-4020-a116-b5867db92a24.webp",
+        "8a2d7eb8-0113-4319-a8b3-b6937a5b3d9a.webp",
+        "45241e4a-f21c-4e6d-b5e8-9be708702427.webp",
+        "0c302f7d-900a-4347-bc51-301e4527e1f1.webp",
+        "dfba431f-26cb-44b8-bb15-93444bdaf555.webp",
+        "ea3049e5-963b-4ded-ada4-c69edb5cee55.webp",
+        "23ff9537-ce8e-4448-90e5-645405c735c0.webp",
+        "913376f1-7d28-4cd9-8fee-b5c8d223f194.webp",
+        "e75fa340-6a8f-4399-b9e8-d59668f79c09.webp",
+        "3704ac9c-db0e-43af-8d4a-e796b2017bb1.webp",
+        "d0a8ced1-afc3-4b57-bab3-70933f4f8e83.webp",
+        "8423bdbe-749b-4f34-8305-6740030d154a.webp",
+        "2d78c902-2f24-4a2d-81ed-3e680afb1cdb.webp",
+        "b350ecc2-d2df-41a4-b40d-7a3b49e8caa1.webp",
+        "c12c6095-3833-4fc1-804b-1715c3c0d71f.webp"
+      ]
+    },
+    {
+      "id": "561ef122-a89c-434c-85df-7584eda75e9c",
+      "category": "editorial",
+      "name": "Доска Треска",
+      "cover": "09f4c77b-2c06-49c5-b858-8d59507b20f6.webp",
+      "frames": [
+        "09f4c77b-2c06-49c5-b858-8d59507b20f6.webp",
+        "8aa73af2-0c42-4d60-9106-f8c30ff34227.webp",
+        "ad9b6038-46a8-4a09-83af-61e9acedbde6.webp",
+        "c4531abf-41dd-4056-b7a4-b733271fff7c.webp",
+        "7f998196-e04f-45e4-97f2-d829f2afa3e4.webp",
+        "48f21cd5-d829-4523-bec3-a00b416a1521.webp",
+        "72b9a3b6-ea37-4371-a146-8b045baa0284.webp",
+        "5ad28b0f-41f7-4f8c-b360-e0b6a41ab8be.webp",
+        "e274b2d3-50c2-46f0-bd07-09aa1635fb02.webp",
+        "6f73d820-c26d-4544-8c2b-56eb5a4fc8a9.webp",
+        "78d927ee-2de3-4950-81d3-c7512913b13a.webp",
+        "72785cce-93ba-44a4-a777-d513d713b4df.webp",
+        "f5b75401-0648-4826-99f5-6c0466a47913.webp",
+        "2ef2e81e-ccd8-4d5d-a627-eae91f70653d.webp",
+        "b4dc209c-5252-4063-8369-20718d5c7859.webp",
+        "8a94eb8b-998a-43ae-98a1-60f97273d920.webp",
+        "5c525526-191b-4aeb-9f27-e248d3668361.webp",
+        "e424c4a5-69fd-4029-b3ee-939977f60bca.webp",
+        "f5a31b52-45b8-4d69-b8e6-5fb3a828711e.webp",
+        "47c4b884-3d76-41cf-a7c1-d5a7af5349b9.webp",
+        "80953a5e-9b82-4ffc-8ff5-732f1d5e97b0.webp",
+        "f6c0d7bb-5e4c-4a0f-a6f7-c42370271167.webp",
+        "cee033be-c304-48c4-b48d-be3f5e9d378b.webp"
+      ]
+    },
+    {
+      "id": "1b76dc8a-6694-4c22-a858-cd4750569ecb",
+      "category": "catalog",
+      "name": "decrain.s",
+      "cover": "6df20c4c-b49c-401a-9815-951a75abcbb9.webp",
+      "frames": [
+        "cdac0647-4b4e-4154-ab56-69fe53ddf9f0.webp",
+        "47dc26b1-b916-47d2-b1ae-19d9218ea6e1.webp",
+        "6df20c4c-b49c-401a-9815-951a75abcbb9.webp",
+        "2c64bbf9-96b3-4a15-8562-5c89b5ceba8d.webp",
+        "ce86b13d-485e-4021-8054-2af7c565317f.webp",
+        "5805f055-933c-45d8-a8d0-a165903fe86f.webp",
+        "19249bce-3941-48cc-8599-dc4a42cfb365.webp",
+        "09b9186c-8ffc-4d7d-bccd-7125145c316d.webp",
+        "23ba2fd0-6f09-4c7c-99ae-e937cb74eecb.webp",
+        "5927bfc7-9a39-4aec-9c3d-d0d045466124.webp",
+        "8780e195-704b-40e7-891d-35409b08f1b2.webp",
+        "a5cbd2e2-cd62-4e83-bbe0-0e01e57c2ed4.webp"
+      ]
+    },
+    {
+      "id": "314fda2b-5856-4498-acc7-1f01e0400928",
+      "category": "catalog",
+      "name": "VOSQ каталог",
+      "cover": "a8862d7b-216c-428b-b3de-629fb6cd087c.webp",
+      "frames": [
+        "a8862d7b-216c-428b-b3de-629fb6cd087c.webp",
+        "95b7201e-90cc-4cd7-b1f2-13a165d32ad6.webp",
+        "6f79582a-9d61-40d0-951d-ec86d1418401.webp",
+        "0a99e824-8dfb-4761-8b23-a16fff2dbe9d.webp",
+        "e96708bb-79b4-49bc-a1cb-440e1914cf2b.webp",
+        "432e84b7-d0a6-48d2-a146-0ea925862449.webp",
+        "5ceaeacb-1289-44e0-ac9b-c64f6b40cf1a.webp",
+        "4bb1ddb6-bd0c-4b03-9787-be158a76c069.webp",
+        "011e2868-897f-4bb3-84a1-07a9381a561a.webp",
+        "4d5a4ae4-2230-4bb4-8a17-3ee104a596da.webp",
+        "585632f5-8b6c-40c8-b2ae-72b987833d66.webp",
+        "5ef00b4c-b861-4f16-8cf7-7a463e8fc024.webp",
+        "56b68de9-15e1-4705-a69f-cd75284fe695.webp",
+        "4ba7f266-8950-4a6a-9255-26134d61e0cd.webp"
+      ]
+    },
+    {
+      "id": "874d766b-7622-4b38-ba60-4ede6bdc1ac8",
+      "category": "catalog",
+      "name": "Мебельные ручки",
+      "cover": "4037a032-82c7-496b-adb4-adc0c47c9493.webp",
+      "frames": [
+        "02ceb2f8-a660-4496-ad1b-5d87c7a04158.webp",
+        "83d74f11-b0d4-40dc-984d-a78e56814175.webp",
+        "007e16e1-c04a-49b4-a767-1790402cc092.webp",
+        "4037a032-82c7-496b-adb4-adc0c47c9493.webp",
+        "762745eb-1662-4b6a-83a2-87dbd09b65b1.webp",
+        "460a2f20-c651-4649-977d-e42924f16692.webp",
+        "38dda84a-8119-4186-954f-cef7416fd2a9.webp"
+      ]
+    },
+    {
+      "id": "3bf55eb7-1375-4516-9e1c-06527e37a3fe",
+      "category": "catalog",
+      "name": "Мебельные ручки",
+      "cover": "a01bab99-131a-42d4-acf3-99191fe03714.webp",
+      "frames": [
+        "a01bab99-131a-42d4-acf3-99191fe03714.webp",
+        "cd11b2e0-88d3-445f-bf5e-c628c22266fd.webp",
+        "44b64168-ac6c-41d2-ad95-c6da5a7db4fb.webp",
+        "07c2b6ac-a7fe-4a99-b27f-c1151ad88d72.webp",
+        "4ba584d0-cd21-4a87-b284-29bae35aced0.webp",
+        "205c0df6-da88-4e7c-8fdf-5a336ee41a68.webp",
+        "e6d0b7a0-0f77-4e37-be5e-df2ea949fa4a.webp",
+        "bb3c4207-6c6c-4f82-8b72-07d7fbd1a647.webp"
+      ]
+    },
+    {
+      "id": "49045655-4d3c-4b6d-8edb-181f6bf92caa",
+      "category": "catalog",
+      "name": "Тротуарная плитка",
+      "cover": "f6ab07a1-37b5-498c-86cc-4bd3c3de2d45.webp",
+      "frames": [
+        "f6ab07a1-37b5-498c-86cc-4bd3c3de2d45.webp",
+        "e816b7ac-1cdd-4ce0-bbe1-ee72e642d022.webp",
+        "7122aeb2-318c-4fcd-96c8-236b24c8d51d.webp",
+        "2204f2d7-bbc7-4fed-a744-9fdaf3619b94.webp",
+        "fc8ec79d-0285-4df6-99c1-6c254aed1f6f.webp",
+        "649d5236-a2dc-45e7-9467-28f72a1df672.webp",
+        "122dedb2-7500-4866-88a6-baaceb05b95a.webp",
+        "764f8df8-20a2-4b8a-b6c7-bd69febcf8bb.webp",
+        "d9dd904a-1c9f-4896-9ff1-998331686ea0.webp",
+        "34bc2ea1-e7c2-44d6-930f-ad2b69586da4.webp",
+        "6540a094-aa54-40b9-8048-f3028aea9d00.webp",
+        "aeea1101-fd08-4cac-99a9-bdd243fb3eaf.webp"
+      ]
+    },
+    {
+      "id": "732982e4-cafc-42f7-a222-13c53e08aa1e",
+      "category": "personal",
+      "name": "Лиза Афанасьева",
+      "cover": "f3217147-43f3-414b-8de2-82e250eaae6b.webp",
+      "frames": [
+        "3a76e420-4b5f-4894-ba0d-95963e8bd3d7.webp",
+        "f3217147-43f3-414b-8de2-82e250eaae6b.webp",
+        "254e6cd8-6965-4b04-857a-a26139976890.webp",
+        "8b080ae5-3a50-4887-93f4-5f6388d717ad.webp",
+        "80f1d18f-f567-499e-bc9e-818a7cc62348.webp",
+        "712bb664-997d-49bf-89b7-069106ac2f46.webp",
+        "37e41d60-0119-452b-a3bf-f03bd666d3ed.webp",
+        "b447e6dd-01b3-4580-805d-a051cddbbad8.webp",
+        "bbdfec14-10ce-49a4-b2c1-47db64b7d964.webp",
+        "5f35c358-219e-41d6-a506-90aa972a6585.webp",
+        "f165e7b8-25e4-4474-a43f-b47a8e7b52b9.webp",
+        "57275e97-9c5a-43ba-ab80-6e37f17a5768.webp",
+        "a4aebaf1-2da1-4b4a-8cec-c0e21ca7c180.webp",
+        "16ec59fa-33b4-4ce5-a2b9-63f1c24b2c78.webp"
+      ]
+    },
+    {
+      "id": "2cae7c4f-a537-4ba7-bc4e-e92581678dc7",
+      "category": "catalog",
+      "name": "Интерьерная съемка Пассворк",
+      "cover": "26da26c9-e658-4c43-9a80-81892ec4b376.webp",
+      "frames": [
+        "26da26c9-e658-4c43-9a80-81892ec4b376.webp",
+        "db317a6d-9ec6-4275-bd87-46fcc6557e44.webp",
+        "66e0bb8f-6957-4dc3-868f-0ab001d3f36e.webp",
+        "a82fceda-e304-4651-9a34-159da55707ba.webp",
+        "ab488203-8e94-4dbb-92cc-727f780a232d.webp",
+        "8d2378ac-7ad7-43de-bbcb-fbd4774382e8.webp",
+        "de3a2af5-fb6e-4b93-aaae-22b2c21ed4c5.webp",
+        "f48a53bd-3873-4e76-b422-70bdbeb0941c.webp",
+        "cdedde26-3e65-42c7-8443-e7ce94ae8fc8.webp"
       ]
     }
   ],
@@ -382,7 +613,10 @@ const portfolioContent = {
     "nastya-venya",
     "food-01",
     "681db820-e54b-43e3-9149-8f48898e9c01",
-    "5fa20fea-6568-46a4-90a5-28fb3935e9be",
+    "1853f202-2f31-42f0-aa43-e44b7197e168",
+    "77b790f9-49ad-49a4-ab3d-8fb12d9c058c",
+    "6427e35c-b884-4c7f-b34f-9479cff5f06f",
+    "b75e4770-0420-4009-baee-41ccf85dd007",
     "18933e04-2eda-4a1f-a17e-c48dc12e58fc",
     "8b25b503-f721-47da-b1be-2d345a17ebea",
     "f71dc182-61e2-44d4-9b48-fd6695272b8a",
@@ -391,11 +625,19 @@ const portfolioContent = {
     "1bc8881f-e1e8-4f53-b6fb-05a7f54c15e3",
     "11e647c3-a8ef-435b-80c0-4181b335731c",
     "85668c4f-21f3-4047-a666-af923954b2f2",
-    "77b790f9-49ad-49a4-ab3d-8fb12d9c058c",
     "9bba22fe-d21c-43db-be86-aa12f3103bd9",
     "544c8d30-b874-4ec7-b6b2-d79f73a0734b",
     "ca519a00-6fea-4f39-924f-873367c0bc5d",
-    "e494406d-90cf-4f5e-a27e-ae1579cacd31"
+    "e494406d-90cf-4f5e-a27e-ae1579cacd31",
+    "5fa20fea-6568-46a4-90a5-28fb3935e9be",
+    "561ef122-a89c-434c-85df-7584eda75e9c",
+    "1b76dc8a-6694-4c22-a858-cd4750569ecb",
+    "314fda2b-5856-4498-acc7-1f01e0400928",
+    "874d766b-7622-4b38-ba60-4ede6bdc1ac8",
+    "3bf55eb7-1375-4516-9e1c-06527e37a3fe",
+    "49045655-4d3c-4b6d-8edb-181f6bf92caa",
+    "732982e4-cafc-42f7-a222-13c53e08aa1e",
+    "2cae7c4f-a537-4ba7-bc4e-e92581678dc7"
   ],
   "conditions": {
     "personal": {
