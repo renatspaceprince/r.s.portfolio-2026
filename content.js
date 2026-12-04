@@ -56,16 +56,16 @@ const portfolioContent = {
       "id": "food-01",
       "category": "food",
       "name": "roomi x not only cod",
-      "cover": "food-1-hd.jpg",
+      "cover": "352f9922-db46-4595-a169-9b8fba71dfd6.webp",
       "frames": [
-        "food-1-hd.jpg",
-        "a5aeee0a-c10b-438c-b513-f24102e407a5.webp",
-        "c23401e8-c9cd-4ae0-8ba4-613248eddea7.webp",
-        "02eae3fc-e3e1-4ea9-86fa-40bd42b1883f.webp",
-        "66765520-a74b-4dce-91e0-1c6767b5d9f2.webp",
-        "e65c9ddb-203c-4c35-b0d5-ce03e25ac942.webp",
-        "144456ce-b216-467d-bb58-715fef7542fb.webp",
-        "bb7810a8-3913-4a2a-ae3a-d34d3467823d.webp"
+        "352f9922-db46-4595-a169-9b8fba71dfd6.webp",
+        "56533705-77cd-4353-b602-9db8d40108b2.webp",
+        "7fcf05ec-d776-44ee-ba42-bdbf47d280fa.webp",
+        "fbadeec4-eec9-40dd-a0d7-b07e930695bb.webp",
+        "d246fd20-5c9d-43c8-90c8-aa7ca8954774.webp",
+        "df05d216-ecb2-4377-9bcf-8ff0aa26f6eb.webp",
+        "bc2c4615-f421-4226-b190-f016bb869652.webp",
+        "c66e6848-3bb7-4740-ab4a-655b81c7eeab.webp"
       ]
     },
     {
