@@ -3,7 +3,7 @@
 const site = document.querySelector('#site');
 const {
   categories, shoots, conditions, allWorks, pages, slugs, categorySlugs, path, photo, lineBreaks, selection,
-  contactLinks, bio, servicesCopy, serviceDescription, photos, desktopMarkup
+  contactLinks, bio, servicesCopy, serviceDescription, serviceOffers, serviceFooter, photos, desktopMarkup
 } = createRenderer(portfolioContent, rootPath, window.editorPreview?.images);
 
 function updatePageMetadata({page,category,shoot}) {

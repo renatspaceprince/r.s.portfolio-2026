@@ -16,7 +16,8 @@ function buildStaticPages(template, content) {
     const filename = pathname.slice(1)+'index.html';
     if (files.has(filename)) throw Error('Дублирующийся адрес страницы: '+pathname);
     const shoot = id && renderer.shoots.find(item => item.id === id);
-    const body = renderer.desktopMarkup({page,category,shoot,fromAll:false});
+    const body = renderer.desktopMarkup({page,category,shoot,fromAll:false})
+      .replace(/(<[^>]+>)|[^<]+/g, (part, tag) => tag ? part : bindCopy(part));
     files.set(filename,template.replace(head,()=>`<!-- seo:start -->
   <meta name="application-name" content="spaceprince" data-seo-anchor>
   ${seoMarkup(metadata)}

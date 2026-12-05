@@ -7,7 +7,7 @@
 .mobile-page main { padding: 16px var(--pad) max(24px,env(safe-area-inset-bottom)); }
 .mobile-page :is(h1,h2,strong) { line-height:1.05; font-weight:700; letter-spacing:-.045em; }
 .mobile-page h1 { font-size:38px; }
-.mobile-page .m-action { display:flex; position:static; justify-content:space-between; align-items:center; gap:8px; padding:10px 16px; border:0; background:#131313; color:white; min-height:clamp(42px,7dvh,54px); text-align:left; font:inherit; }
+.mobile-page .m-action { display:flex; position:static; justify-content:space-between; align-items:center; gap:8px; padding:10px 16px; border:1px solid transparent; border-radius:var(--button-radius); background:#131313; color:white; min-height:clamp(42px,7dvh,54px); text-align:left; font:inherit; }
 .m-action::after,.m-menu nav :is(a,button)::after { content:'→'; font-family:Arial,sans-serif; }
 .m-home,.m-about { height:100dvh; min-height:0; display:flex; flex-direction:column; }
 .m-home main,.m-about main { flex:1; min-height:0; display:grid; gap:clamp(8px,2dvh,16px); }
@@ -72,3 +72,12 @@ body:has(.m-menu[open]) { overflow:hidden; }
 .m-about-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .m-about-actions .action-label { min-width:0; white-space:nowrap; }
 .m-about-actions.two-lines .action-label > span { display:block; }
+
+.m-terms main > .booking-button { background:var(--blue);color:white;min-height:54px;width:100%; }
+.m-terms section a { text-decoration:underline; }
+.m-terms main > .portfolio-footer { margin-top:0; }
+
+@media (hover: hover) {
+  .mobile-page .m-action:hover { background:transparent; color:var(--ink); border-color:currentColor; }
+  .m-terms main > .booking-button:hover { background:transparent; color:var(--blue); }
+}

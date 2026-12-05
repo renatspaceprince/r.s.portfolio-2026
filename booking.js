@@ -8,13 +8,22 @@ const thumbnails = booking.querySelector('.booking-thumbs');
 let thumbnailUrls = [];
 
 for (const [id, service] of Object.entries(portfolioContent.conditions)) {
-  fields.format.add(new Option(service.title.join(' '), id));
+  const offers = (service.offers || []).filter(offer => offer.booking);
+  if (offers.length) {
+    for (const offer of offers) fields.format.add(new Option(offer.title, offer.booking));
+  } else {
+    fields.format.add(new Option(service.title.join(' '), id));
+  }
 }
 
 site.addEventListener('click', event => {
-  if (!event.target.closest('.booking-button')) return;
-  const { category } = readRoute();
-  if (category && !fields.format.value) fields.format.value = category;
+  const button = event.target.closest('.booking-button');
+  if (!button) return;
+  const { page,category } = readRoute();
+  if (button.dataset.bookingFormat) fields.format.value = button.dataset.bookingFormat;
+  else if (page==='terms' && category && Array.from(fields.format.options).some(option=>option.value===category)) {
+    fields.format.value = category;
+  }
   booking.showModal();
 });
 

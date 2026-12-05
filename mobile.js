@@ -17,9 +17,9 @@ const mobileServiceNames = { personal: 'персональная/контент'
 
 function mobileTerms(category) {
   if (!category) {
-    const options = [...selection,['creative','Не входит в указанную стоимость съёмки','Креатив и организация']].filter(([id]) => Object.hasOwn(conditions,id));
+    const options = selection.map(item=>item[0]==='creative'?['creative',item[2],'Креатив и организация']:item);
     return `<h1>Какую съёмку выбрать?</h1>${options.map(([id,description,title]) =>
-      `<a class="m-option" href="${path('terms',id)}"><strong>${mobileServiceNames[id] || title}</strong><span>${description}</span></a>`).join('')}
+      `<a class="m-option" href="${path('terms',id)}"><strong>${title}</strong><span>${description}</span></a>`).join('')}
       <section><h2>Не нашли подходящий формат?</h2><p>Свяжитесь со мной, я предложу формат под вашу задачу и индивидуально рассчитаю стоимость.</p></section>${mobileOrder}`;
   }
   const service = conditions[category];
@@ -28,8 +28,9 @@ function mobileTerms(category) {
     const [name, price] = title.split(/\s+\/\s+/);
     return `<details><summary><strong>${name}</strong>${price || ''}</summary><p>${serviceDescription(category,description)}</p></details>`;
   }).join('');
-  return `<h1>${mobileServiceNames[category] || service.title.join(' ')}</h1><p>${service.intro}</p>${sections}<section>${service.footerTitle ? '<h2>'+service.footerTitle+'</h2>' : ''}${service.footer.map(t=>'<p>'+t+'</p>').join('')}</section>
-    ${servicePhotos(conditions,category).length ? '<a class="strip" aria-label="Посмотреть съёмки" href="'+path('portfolio',categories[category] ? category : '')+'">'+servicePhotos(conditions,category).map(f=>photo(f)).join('')+'</a>' : ''}${mobileOrder}`;
+  return `<h1>${service.lead ? service.title.join(' ') : mobileServiceNames[category] || service.title.join(' ')}</h1>${service.lead ? '<p class="service-lead">'+service.lead+'</p>' : ''}${service.intro ? '<p>'+service.intro+'</p>' : ''}${sections}<section>${service.footerTitle ? '<h2>'+service.footerTitle+'</h2>' : ''}${service.footer.map(t=>'<p>'+serviceFooter(t)+'</p>').join('')}</section>
+    ${servicePhotos(conditions,category).length ? '<a class="strip" aria-label="Посмотреть съёмки" href="'+path('portfolio',categories[category] ? category : '')+'">'+servicePhotos(conditions,category).map(f=>photo(f)).join('')+'</a>' : ''}${mobileOrder}
+    <nav class="portfolio-footer" aria-label="Другие услуги">${selection.filter(([id])=>id!==category).map(([id])=>'<a href="'+path('terms',id)+'">'+conditions[id].title.join(' ')+'</a>').join('')}</nav>`;
 }
 
 function mobileMenu(group) {
