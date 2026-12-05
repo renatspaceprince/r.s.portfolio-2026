@@ -134,6 +134,21 @@ function describeChanges(target, before, after){
   const keyed=items=>Object.fromEntries(items.map(item=>[item.id,item]));
   group('Съёмка',keyed(before.shoots),keyed(after.shoots),s=>s.name);
   group('Прайс',before.conditions,after.conditions,s=>s.title.join(' '));
+  const seoLabels=Object.fromEntries(seoRoutes(after).map(route=>[
+    pageMetadata(after,route.page,route.category,route.id).key,route.label
+  ]));
+  for(const key of new Set([...Object.keys(before.seo || {}),...Object.keys(after.seo || {})])){
+    if(same(before.seo?.[key],after.seo?.[key]))continue;
+    const details=el('details',null,target);
+    el('summary','SEO · '+(seoLabels[key] || key),details);
+    for(const [field,label] of [['title','Title'],['description','Description']]){
+      const old=before.seo?.[key]?.[field],value=after.seo?.[key]?.[field];
+      if(old!==value)el('p',label+' · '+(old || 'Автоматически')+' → '+(value || 'Автоматически'),details);
+    }
+  }
+  for(const key of new Set([...Object.keys(before.imageAlt || {}),...Object.keys(after.imageAlt || {})])){
+    if(before.imageAlt?.[key]!==after.imageAlt?.[key])el('p','Описание фото · '+(after.imageAlt?.[key] || 'сброшено'),target);
+  }
   for(const [id,title] of [['home','Главная'],['about','Обо мне']]){
     for(const [key,value] of Object.entries(after.pages[id])){
       if(value===before.pages[id][key])continue;
@@ -159,8 +174,9 @@ function review(content,blobs){
   describeChanges($('reviewList'),published,content);
   const images=Object.fromEntries(Object.entries(blobs).map(([key,blob])=>[key,URL.createObjectURL(blob)]));
   previewSnapshot={data:structuredClone(content),images};
-  const page=mode==='price'?'terms/'+(service||''):mode==='about'?'about':mode==='home'?'':'portfolio';
-  $('previewFrame').src='../'+page+'?preview=draft';
+  const page=mode==='seo' ? currentSeoRoute(content).pathname.slice(1) :
+    mode==='price'?'terms/'+(service||''):mode==='about'?'about':mode==='home'?'':'portfolio';
+  $('previewFrame').src='../?preview=draft'+(page?'&route='+encodeURIComponent(page):'');
   $('reviewDialog').showModal();
 }
 window.getPortfolioPreview=source=>source===$('previewFrame').contentWindow?previewSnapshot:null;
@@ -284,6 +300,8 @@ function drawPage(panel) {
   for(const [key,label,multi] of pageFields[mode]) field(panel,label,page[key],v=>page[key]=v,multi);
   const label=el('label',mode==='home'?'Обложка главной':'Портрет',panel);
   const preview=el('img',null,label);preview.className='page-preview';preview.alt='';preview.src=imageUrl(page.image);
+  const altField=el('div',null,panel);
+  drawImageAlt(altField,page.image);
   const input=el('input',null,label);input.type='file';input.accept='image/jpeg,image/png,image/webp';
   input.onchange=async()=>{
     const file=input.files[0];if(!file)return;
@@ -291,9 +309,72 @@ function drawPage(panel) {
     try {
       if(file.size>25*1024*1024)throw Error('Выберите фотографию до 25 МБ.');
       const blob=await asWebP(file), key=crypto.randomUUID()+'.webp';
+      if(mode==='home')await prepareHero(key,blob);
       photos[key]=blob;page.image=key;preview.src=imageUrl(key);change();
+      altField.replaceChildren();drawImageAlt(altField,key);
     } catch(err){status(err.message);}finally{$('workspace').inert=false;input.value='';}
   };
+}
+async function prepareHero(key,blob){
+  const bitmap=await createImageBitmap(blob);
+  try{
+    const canvas=document.createElement('canvas'), context=canvas.getContext('2d');
+    if(!context)throw Error('Не удалось подготовить обложку для мобильных устройств.');
+    const variants={width:bitmap.width,height:bitmap.height,files:[]};
+    for(const width of [480,800,1280]){
+      if(width>=bitmap.width)break;
+      canvas.width=width;canvas.height=Math.round(bitmap.height*width/bitmap.width);
+      context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+      const variant=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.8));
+      if(variant?.type!=='image/webp')throw Error('Не удалось подготовить обложку для мобильных устройств.');
+      const name=key.replace('.webp','-'+width+'.webp');
+      photos[name]=variant;variants.files.push([name,width]);
+    }
+    if(!variants.files.length || bitmap.width<=1280)variants.files.push([key,bitmap.width]);
+    (data.imageVariants ??= {})[key]=variants;
+  }finally{bitmap.close();}
+}
+function drawImageAlt(parent,key){
+  if(!key)return;
+  field(parent,'ALT · что на фотографии',data.imageAlt?.[key] || '',value=>{
+    const captions=data.imageAlt ??= {};
+    if(value.trim())captions[key]=value;
+    else delete captions[key];
+  });
+}
+let selectedSeo='home';
+function currentSeoRoute(content){
+  const routes=seoRoutes(content).map(route=>({...pageMetadata(content,route.page,route.category,route.id),label:route.label}));
+  return routes.find(route=>route.key===selectedSeo) || routes[0];
+}
+function drawSeo(panel){
+  el('h2','SEO',panel);
+  const label=el('label','Страница',panel), select=el('select',null,label);
+  const metadata=currentSeoRoute(data);
+  for(const route of seoRoutes(data)){
+    const {key}=pageMetadata(data,route.page,route.category,route.id);
+    el('option',route.label,select).value=key;
+  }
+  select.value=metadata.key;
+  select.onchange=()=>{selectedSeo=select.value;render();};
+  const overrides=data.seo?.[metadata.key] || {};
+  const update=(key,value)=>{
+    const values=data.seo ??= {};
+    const fields=values[metadata.key] ??= {};
+    if(value.trim())fields[key]=value;
+    else delete fields[key];
+    if(!Object.keys(fields).length)delete values[metadata.key];
+    const updated=currentSeoRoute(data);
+    snippetTitle.textContent=updated.title;
+    snippetDescription.textContent=updated.description;
+  };
+  field(panel,'Title',overrides.title || '',value=>update('title',value)).placeholder=metadata.title;
+  field(panel,'Description',overrides.description || '',value=>update('description',value),true).placeholder=metadata.description;
+  el('h3','Пример сниппета',panel);
+  const snippet=el('div',null,panel);snippet.className='seo-snippet';
+  el('small',metadata.url,snippet);
+  const snippetTitle=el('strong',metadata.title,snippet);
+  const snippetDescription=el('p',metadata.description,snippet);
 }
 function addCategory() {
   const name=prompt('Название новой категории')?.trim();
@@ -313,7 +394,7 @@ function deleteCategory(id) {
 }
 function drawMenu() {
   const menu=$('menu');menu.replaceChildren();
-  menu.hidden=Object.hasOwn(pageFields,mode);
+  menu.hidden=Object.hasOwn(pageFields,mode)||mode==='seo';
   menu.parentElement.classList.toggle('page-editor',menu.hidden);
   if(menu.hidden)return;
   if(mode==='price'){
@@ -358,13 +439,18 @@ function render() {
   drawMenu();const panel=$('edit');panel.replaceChildren();
   $('publish').disabled=!dirty;
   $('shootTab').setAttribute('aria-pressed',mode==='shoots');$('priceTab').setAttribute('aria-pressed',mode==='price');
+  $('seoTab').setAttribute('aria-pressed',mode==='seo');
   for(const id of Object.keys(pageFields))$(id+'Tab').setAttribute('aria-pressed',mode===id);
+  if(mode==='seo'){drawSeo(panel);return;}
   if(Object.hasOwn(pageFields,mode)){drawPage(panel);return;}
   if(mode==='price'){drawPrice(panel);return;}
   const index=data.shoots.findIndex(s=>s.id===selected),s=data.shoots[index];
   if(!s)return;
   const title=el('h2',s.name,panel);
-  field(panel,'Название в списке',s.name,v=>{s.name=v;title.textContent=v||'Без названия';updateSlug();drawMenu();});
+  field(panel,'Название в списке',s.name,v=>{
+    if(!s.slug && published.shoots.some(shoot=>shoot.id===s.id))s.slug=resolveSlugs(data.shoots).get(s.id);
+    s.name=v;title.textContent=v||'Без названия';updateSlug();drawMenu();
+  });
   const slugInput=field(panel,'Адрес съёмки',s.slug || '',v=>{s.slug=v;updateSlug();});
   const slugPreview=el('small','',panel);
   function updateSlug(){
@@ -406,6 +492,7 @@ function render() {
     const img=el('img',null,card);img.draggable=false;img.alt='Кадр '+(i+1);
     img.src=imageUrl(file);
     el('small',(i+1)+(file===s.cover?' · Обложка':''),card);
+    drawImageAlt(card,file);
     const c=controls(card);
     const handle=button(card,'⠿',()=>{});handle.className='grip';
     handle.ariaLabel='Перетащить кадр '+(i+1);handle.title='Перетащите кадр или используйте клавиши со стрелками';
@@ -439,6 +526,7 @@ function drawServicePhotos(panel,serviceId,serviceData){
   files.forEach((name,index)=>{
     const card=el('div',null,grid);card.className='card';card.dataset.frame=index;
     const img=el('img',null,card);img.src=imageUrl(name);img.alt='Фото '+(index+1);img.draggable=false;
+    drawImageAlt(card,name);
     const grip=button(card,'⠿',()=>{});grip.className='grip';grip.ariaLabel='Переместить фото '+(index+1);
     frameDrag(card,grip,index,(from,to)=>{move(files,from,to);save();});
     const actions=controls(card),replace=el('input',null,actions);
@@ -475,6 +563,7 @@ function drawPrice(panel){
 for(const id of Object.keys(pageFields))$(id+'Tab').onclick=()=>{mode=id;render();};
 $('shootTab').onclick=()=>{mode='shoots';render();};
 $('priceTab').onclick=()=>{mode='price';render();};
+$('seoTab').onclick=()=>{mode='seo';render();};
 $('publish').onclick=async()=>{
   $('workspace').inert=true;
   try{
@@ -482,18 +571,24 @@ $('publish').onclick=async()=>{
     if(Object.values(data.conditions).some(s=>!s.title.join('').trim()))throw Error('Заполните заголовок каждого раздела прайса.');
     await saved.catch(()=>{});
     const current=await head();
-    let next=data;
+    let next=data, previous=published;
     if(current!==base){
       const [old,remote]=await Promise.all([readContent(base),readContent(current)]);
+      previous=remote;
       next=mergeContent(old,data,remote);
       if(next.shoots.some(s=>!Object.hasOwn(next.categories,s.category)))
         throw Error('Категория одной из съёмок удалена в другой версии. Черновик сохранён.');
     }
-    const parent=await api(repo+'/git/commits/'+current);
-    const entries=[];
-    const used=new Set(data.shoots.flatMap(s=>[s.cover,...(s.frames||[])]));
-    for(const service of Object.values(data.conditions))for(const file of service.photos || [])used.add(file);
-    for(const page of Object.values(data.pages))used.add(page.image);
+    const [parent,template]=await Promise.all([
+      api(repo+'/git/commits/'+current),api(repo+'/contents/index.html?ref='+current)
+    ]);
+    const entries=staticPageChanges(unbase64(template.content),previous,next);
+    const used=new Set(next.shoots.flatMap(s=>[s.cover,...(s.frames||[])]));
+    for(const service of Object.values(next.conditions))for(const file of service.photos || [])used.add(file);
+    for(const page of Object.values(next.pages)){
+      used.add(page.image);
+      for(const [name] of next.imageVariants?.[page.image]?.files || [])used.add(name);
+    }
     const files=Object.entries(photos).filter(([name])=>used.has(name));
     for(const [i,[name,file]] of files.entries()){
       status('Загрузка фотографии '+(i+1)+' из '+files.length);
@@ -502,12 +597,28 @@ $('publish').onclick=async()=>{
     }
     status('Сохранение версии в GitHub…');
     entries.push({path:'content.js',type:'blob',mode:'100644',content:prefix+JSON.stringify(next,null,2)+';\n'});
+    const version=crypto.randomUUID();
+    entries.push({path:'deployment.json',type:'blob',mode:'100644',content:JSON.stringify({version})+'\n'});
     const tree=await api(repo+'/git/trees','POST',{base_tree:parent.tree.sha,tree:entries});
     const commit=await api(repo+'/git/commits','POST',{message:'Обновить портфолио и прайс',tree:tree.sha,parents:[current]});
     await api(repo+'/git/refs/heads/'+branch,'PATCH',{sha:commit.sha,force:false});
     base=commit.sha;data=next;render();published=structuredClone(data);dirty=false;await storage('delete');
     // Keep object URLs available while Pages is building this version.
     photos={};$('publish').disabled=true;
-    status('Версия сохранена в GitHub. GitHub Pages обновит сайт после сборки.');
+    status('Версия сохранена в GitHub. Проверяем обновление сайта…');
+    watchDeployment(commit.sha,version);
   }catch(err){status(err.message);}finally{$('workspace').inert=false;}
 };
+async function watchDeployment(commit,version){
+  for(let attempt=0;attempt<24 && base===commit && !dirty;attempt++){
+    await new Promise(resolve=>setTimeout(resolve,5000));
+    try{
+      const response=await fetch(siteOrigin+'/deployment.json?check='+Date.now(),{cache:'no-store'});
+      if(response.ok && (await response.json()).version===version){
+        if(base===commit && !dirty)status('Сайт обновлён.');
+        return;
+      }
+    }catch{}
+  }
+  if(base===commit && !dirty)status('Версия сохранена в GitHub. Обновление сайта ещё не подтверждено.');
+}

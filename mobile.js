@@ -47,7 +47,7 @@ function mobileMenu(group) {
 
 function renderMobile({page,category,shoot,fromAll}) {
   let body;
-  if (page==='home') body = `${photo(pages.home.image,'')}<h1>${lineBreaks(pages.home.mobileTitle)}</h1>${mobileAction(path('portfolio'),'Смотреть портфолио')}`;
+  if (page==='home') body = `${photo(pages.home.image,'',false,true)}<h1>${lineBreaks(pages.home.mobileTitle)}<span class="visually-hidden">, фотограф в Архангельске</span></h1>${mobileAction(path('portfolio'),'Смотреть портфолио')}`;
   if (page==='about') body = mobileAbout();
   if (page==='terms') body = mobileTerms(category);
   if (page==='portfolio') {
@@ -70,7 +70,6 @@ function renderMobile({page,category,shoot,fromAll}) {
     if (group) mobileMenu(group.dataset.group);
     else if (event.target.closest('[data-dismiss],a,.booking-button')) menu.close();
   };
-  document.title = site.querySelector('h1').innerText.replace(/\n/g,' ')+' · spaceprince';
   window.scrollTo(0,0);
 }
 

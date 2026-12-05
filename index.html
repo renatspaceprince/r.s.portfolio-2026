@@ -3,29 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Егоров Ренат — фотограф. Портфолио и условия съёмки.">
-  <title>spaceprince — Егоров Ренат</title>
+  <!-- seo:start -->
+  <meta name="application-name" content="spaceprince" data-seo-anchor>
+  <title data-page-seo>Фотограф в Архангельске — Ренат Егоров</title>
+<meta data-page-seo name="description" content="Коммерческая и персональная фотосъёмка в Архангельске. Еда для ресторанов, каталоги, рекламные проекты и портреты. Портфолио и условия съёмки.">
+<link data-page-seo rel="canonical" href="https://rsprince.ru/">
+<meta data-page-seo property="og:type" content="website">
+<meta data-page-seo property="og:locale" content="ru_RU">
+<meta data-page-seo property="og:site_name" content="spaceprince">
+<meta data-page-seo property="og:title" content="Фотограф в Архангельске — Ренат Егоров">
+<meta data-page-seo property="og:description" content="Коммерческая и персональная фотосъёмка в Архангельске. Еда для ресторанов, каталоги, рекламные проекты и портреты. Портфолио и условия съёмки.">
+<meta data-page-seo property="og:url" content="https://rsprince.ru/">
+<meta data-page-seo property="og:image" content="https://rsprince.ru/assets/hero-1280.jpg">
+<script data-page-seo type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://rsprince.ru/#photographer","name":"Ренат Егоров","url":"https://rsprince.ru/about/","jobTitle":"Фотограф","email":"renatspaceprince@gmail.com","sameAs":["https://t.me/renatspaceprince","https://instagram.com/renatspaceprince__"]}]}</script>
+  <!-- seo:end -->
+  <base href="/">
   <script>
-    const rootPath = location.pathname.split(/\/(?:portfolio|terms|about)(?:\/|$)/)[0].replace(/(?:index\.html)?$/, '').replace(/\/?$/, '/');
-    const baseElement = document.createElement('base');
-    baseElement.href = location.origin + rootPath;
-    document.head.append(baseElement);
-    const redirected = new URLSearchParams(location.search).get('route');
-    if (/^(portfolio|terms|about)([/?]|$)/.test(redirected)) history.replaceState(null,'',rootPath+redirected);
+    const rootPath = '/';
+    const query = new URLSearchParams(location.search);
+    const requested = query.get('route') || (location.hash.startsWith('#/') ? location.hash.slice(2) : '');
+    if (/^(portfolio|terms|about)(?:\/[a-z0-9-]+){0,2}\/?(?:\?from=all)?$/.test(requested)) {
+      const [route, search] = requested.split('?');
+      const draft = query.get('preview') === 'draft';
+      history.replaceState(null, '', rootPath+route.replace(/\/$/,'')+'/'+(draft ? '?preview=draft' : search ? '?'+search : ''));
+    }
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./styles.css?v=d6191005d7">
-  <script defer src="./content.js"></script>
+  <script defer src="./content.js?v=6piull"></script>
   <link rel="stylesheet" href="./mobile.css?v=0fb3fd59ec" media="(max-width: 840px)">
   <script defer src="./preview.js?v=417125eee2"></script>
-  <script defer src="./mobile.js?v=8cb5cc3a74"></script>
+  <script defer src="./mobile.js?v=seo1"></script>
   <script defer src="./slugs.js?v=0a93245ccf"></script><script defer src="./pages.js?v=2eb03d24d2"></script>
-  <script defer src="./site.js?v=7f71ad5a0f"></script>
+  <script defer src="./render.js?v=seo1"></script>
+  <script defer src="./seo.js?v=seo1"></script>
+  <script defer src="./site.js?v=seo1"></script>
   <script defer src="./viewer.js?v=89a5497df6"></script>
   <script defer src="./booking.js?v=e79c784e3a"></script>
   <script defer src="./typography.js?v=e86fb00c0d"></script>
 </head>
 <body>
-  <div id="site"></div>
+  <!-- content:start -->
+  <div id="site" data-static-page="/" data-metadata-page="/"><div class="layout page-home">
+      <aside class="sidebar"><nav class="primary" aria-label="Главное меню"><a href="/about/">обо мне</a><a href="/portfolio/">портфолио</a><a href="/terms/">условия</a></nav><address class="upper contacts">
+    <a href="/">Егоров Ренат</a>
+    <span class="contact-links">
+    <a href="https://t.me/renatspaceprince" target="_blank" rel="noopener noreferrer">telegram</a>
+    <a href="https://instagram.com/spaceprince__" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="mailto:renatspaceprince@gmail.com">e-mail</a>
+    </span>
+  </address><button class="booking-button" type="button" aria-haspopup="dialog" aria-controls="booking">заказать съемку</button></aside>
+      <main id="content" class="content" tabindex="-1"><div class="hero"><img class="photo" draggable="false" src="/assets/hero-1280.jpg" alt="" fetchpriority="high" width="2048" height="2560" srcset="/assets/hero-480.jpg 480w, /assets/hero-800.jpg 800w, /assets/hero-1280.jpg 1280w" sizes="(max-width: 840px) 100vw, 50vw"><h1>spaceprince<span class="visually-hidden"> — фотограф в Архангельске</span></h1></div></main>
+    </div></div>
+  <!-- content:end -->
   <dialog id="booking" aria-labelledby="booking-title">
     <button class="booking-close" type="button" aria-label="Закрыть">×</button>
     <h2 id="booking-title">Заказать съёмку</h2>
