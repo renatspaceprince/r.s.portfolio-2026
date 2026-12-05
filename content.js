@@ -24,7 +24,8 @@ const portfolioContent = {
         "1943afc1-0b68-4b66-953a-7a9abbca36e6.webp",
         "5e0eca72-295e-4752-a01d-6aadd074fcc0.webp",
         "3198f5be-7a60-4e93-ba51-39fbd1207064.webp"
-      ]
+      ],
+      "slug": "k-demi"
     },
     {
       "id": "editorial-01",
@@ -784,6 +785,23 @@ const portfolioContent = {
       "footer": [
         "Аренду, реквизит и работу команды согласуем заранее.\nЭти расходы оплачиваются отдельно."
       ]
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "spaceprince",
+      "mobileTitle": "Ренат\nЕгоров",
+      "image": "hero-hd.jpg"
+    },
+    "about": {
+      "first": "Ренат",
+      "last": "Егоров",
+      "image": "portrait-about.jpg",
+      "services": "разработка креативов\nпродюсирование\nи проведение",
+      "formats": "имиджевых каталожных\nперсональных и контент",
+      "ending": "— съёмок",
+      "experience": "За 5+ лет опыта поработал\nс такими проектами, как:",
+      "clients": "MIXIT, Буквоед, Улыбка радуги, Пассворк, РЖД, Шоколадница, VOSQ, Доска треска, Alena Malygina, Правда севера, почтовая контора, roomi"
     }
   }
 };
