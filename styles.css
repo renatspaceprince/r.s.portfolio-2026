@@ -1,16 +1,19 @@
 @font-face {
   font-family: "TT Fors";
-  src: local("TT Fors Trial Light"), local("TTForsTrial-Light");
+  font-display: swap;
+  src: url("./assets/fonts/tt-fors-light.ttf") format("truetype");
   font-weight: 300;
 }
 @font-face {
   font-family: "TT Fors";
-  src: local("TT Fors Trial Medium"), local("TTForsTrial-Medium");
+  font-display: swap;
+  src: url("./assets/fonts/tt-fors-medium.ttf") format("truetype");
   font-weight: 500;
 }
 @font-face {
   font-family: "TT Fors";
-  src: local("TT Fors Trial DemiBold"), local("TTForsTrial-DemiBold");
+  font-display: swap;
+  src: url("./assets/fonts/tt-fors-demibold.ttf") format("truetype");
   font-weight: 600;
 }
 @font-face {
@@ -256,7 +259,7 @@ address { font-style: normal; }
 .terms-detail p { white-space: pre-line; }
 .service-sections { display: grid; gap: 1.375rem; }
 .terms-detail h2 { font-size: inherit; margin-bottom: .375rem; }
-.terms-detail:is([data-category="creative"], [data-category="food"]) .service-sections h2 { font-weight: 500; }
+.terms-detail h2 { font-weight: 600; }
 .terms-detail footer p + p { margin-top: .375rem; }
 .terms-detail[data-category="food"] footer p:first-child { color: var(--ink); }
 .service-sections p, .terms-detail footer p { color: var(--muted); }
@@ -501,3 +504,10 @@ body:has(.frame-viewer[open]) { overflow:hidden; }
 .portfolio-footer > a:not(.portfolio-terms) { display:flex; align-items:center; justify-content:space-between; gap:1em; min-height:44px; padding:.55em 0; }
 .portfolio-footer > a + a:not(.portfolio-terms) { border-top:1px solid #ccc; }
 .portfolio-footer > a:not(.portfolio-terms)::after { content:"↗"; font-family:Arial,sans-serif; }
+
+.photo,.frame-viewer img,.cover,.frame-open { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+@media (min-width:841px) {
+  .page-terms .content { display:flex; flex-direction:column; overflow-y:auto; }
+  .page-terms .content > :first-child { min-height:0; flex:1 0 auto; margin-bottom:1.5rem; }
+  .page-terms .content > .booking-button { position:static; flex:none; align-self:flex-end; margin:0 8.3333% var(--top); }
+}

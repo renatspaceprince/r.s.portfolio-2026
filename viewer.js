@@ -47,13 +47,19 @@ document.addEventListener('click', event => {
   };
   const closeOnNavigation = () => dialog.close();
   dialog.onclose = () => {
-    window.removeEventListener('hashchange', closeOnNavigation);
+    window.removeEventListener('popstate', closeOnNavigation);
     dialog.remove();
     if (opener.isConnected) opener.focus({preventScroll:true});
   };
-  window.addEventListener('hashchange', closeOnNavigation);
+  window.addEventListener('popstate', closeOnNavigation);
   document.body.append(dialog);
   dialog.showModal();
   go(current);
   slides.onscroll = sync;
 });
+
+for (const type of ['contextmenu','dragstart']) {
+  document.addEventListener(type,event=>{
+    if(event.target.closest('.photo,.frame-open,.cover,.frame-viewer img'))event.preventDefault();
+  });
+}

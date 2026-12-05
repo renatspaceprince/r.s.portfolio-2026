@@ -63,6 +63,7 @@ $('auth').onsubmit = async e => {
     if(draft && draft.base!==base && !confirm('Есть черновик от предыдущей версии. Загрузить свежую версию и удалить старый черновик?')) throw Error('Вход отменён. Черновик сохранён.');
     if(draft && draft.base===base){({data,photos}=draft);dirty=true;}
     else if(draft) await storage('delete');
+    data.pages=readPages(data);
     selected=data.shoots[0]?.id;service=Object.keys(data.conditions)[0];
     $('login').hidden=true;$('workspace').hidden=false;
     render();status(dirty?'Черновик восстановлен':'Открыта опубликованная версия');
@@ -172,8 +173,49 @@ function frameDrag(card, handle, index, reorder) {
     document.querySelector('[data-frame="'+next+'"] .grip')?.focus();
   };
 }
+const pageFields = {
+  home: [['title','Заголовок на компьютере'],['mobileTitle','Заголовок на телефоне',true]],
+  about: [['first','Имя'],['last','Фамилия'],['services','Описание деятельности',true],
+    ['formats','Форматы съёмок',true],['ending','Заключительная строка'],['experience','Об опыте',true],['clients','Проекты и клиенты',true]]
+};
+function drawPage(panel) {
+  const page=data.pages[mode];
+  el('h2',mode==='home'?'Главная':'Обо мне',panel);
+  for(const [key,label,multi] of pageFields[mode]) field(panel,label,page[key],v=>page[key]=v,multi);
+  const label=el('label',mode==='home'?'Обложка главной':'Портрет',panel);
+  const preview=el('img',null,label);preview.className='page-preview';preview.alt='';preview.src=imageUrl(page.image);
+  const input=el('input',null,label);input.type='file';input.accept='image/jpeg,image/png,image/webp';
+  input.onchange=async()=>{
+    const file=input.files[0];if(!file)return;
+    $('workspace').inert=true;
+    try {
+      if(file.size>25*1024*1024)throw Error('Выберите фотографию до 25 МБ.');
+      const blob=await asWebP(file), key=crypto.randomUUID()+'.webp';
+      photos[key]=blob;page.image=key;preview.src=imageUrl(key);change();
+    } catch(err){status(err.message);}finally{$('workspace').inert=false;input.value='';}
+  };
+}
+function addCategory() {
+  const name=prompt('Название новой категории')?.trim();
+  if(!name)return;
+  data.categories['cat-'+crypto.randomUUID()]=name;
+  change();render();
+}
+function deleteCategory(id) {
+  const count=data.shoots.filter(s=>s.category===id).length;
+  if(!confirm('Удалить категорию «'+data.categories[id]+'» из портфолио? Съёмок в ней: '+count+'. Они также исчезнут после публикации.'))return;
+  const removed=new Set(data.shoots.filter(s=>s.category===id).map(s=>s.id));
+  data.shoots=data.shoots.filter(s=>!removed.has(s.id));
+  data.allOrder=data.allOrder.filter(id=>!removed.has(id));
+  delete data.categories[id];
+  if(removed.has(selected))selected=data.shoots[0]?.id;
+  change();render();
+}
 function drawMenu() {
   const menu=$('menu');menu.replaceChildren();
+  menu.hidden=Object.hasOwn(pageFields,mode);
+  menu.parentElement.classList.toggle('page-editor',menu.hidden);
+  if(menu.hidden)return;
   if(mode==='price'){
     el('h2','Виды съёмок',menu);
     for(const [id,s] of Object.entries(data.conditions)){
@@ -187,17 +229,19 @@ function drawMenu() {
   button(menu,'+ Новая съёмка',()=>{
     const s={id:crypto.randomUUID(),category:Object.keys(data.categories)[0],name:'Новая съёмка',cover:'',frames:[]};
     data.shoots.push(s);data.allOrder.push(s.id);selected=s.id;query='';folded.delete(s.category);change();openEditor();
-  });
+  },!Object.keys(data.categories).length);
+  button(menu,'+ Категория',addCategory);
   const groups=el('div',null,menu);
   function filter() {
     groups.replaceChildren();
     const term=query.trim().toLocaleLowerCase('ru');
     for (const [id,label] of Object.entries(data.categories)) {
       const matches=data.shoots.filter(s=>s.category===id && (label+' '+s.name).toLocaleLowerCase('ru').includes(term));
-      if (!matches.length) continue;
+      if (term && !matches.length && !label.toLowerCase().includes(term)) continue;
       const section=el('details',null,groups);section.open=!!term || !folded.has(id);
       section.ontoggle=()=>{if (!term && section.isConnected) section.open?folded.delete(id):folded.add(id);};
       const summary=el('summary',label,section);el('small',String(matches.length),summary);
+      button(section,'Удалить категорию',()=>deleteCategory(id));
       for (const s of matches) {
         const b=button(section,'',()=>{selected=s.id;openEditor();});
         if(s.cover){const img=el('img',null,b);img.alt='';img.src=imageUrl(s.cover);}
@@ -214,14 +258,24 @@ function render() {
   drawMenu();const panel=$('edit');panel.replaceChildren();
   $('publish').disabled=!dirty;
   $('shootTab').setAttribute('aria-pressed',mode==='shoots');$('priceTab').setAttribute('aria-pressed',mode==='price');
+  for(const id of Object.keys(pageFields))$(id+'Tab').setAttribute('aria-pressed',mode===id);
+  if(Object.hasOwn(pageFields,mode)){drawPage(panel);return;}
   if(mode==='price'){drawPrice(panel);return;}
   const index=data.shoots.findIndex(s=>s.id===selected),s=data.shoots[index];
   if(!s)return;
   const title=el('h2',s.name,panel);
-  field(panel,'Название в списке',s.name,v=>{s.name=v;title.textContent=v||'Без названия';drawMenu();});
+  field(panel,'Название в списке',s.name,v=>{s.name=v;title.textContent=v||'Без названия';updateSlug();drawMenu();});
+  const slugInput=field(panel,'Адрес съёмки',s.slug || '',v=>{s.slug=v;updateSlug();});
+  const slugPreview=el('small','',panel);
+  function updateSlug(){
+    const slug=resolveSlugs(data.shoots).get(s.id);
+    slugInput.placeholder=slug;
+    slugPreview.textContent='/portfolio/'+s.category+'/'+slug;
+  }
+  updateSlug();
   const l=el('label','Категория',panel),select=el('select',null,l);
   for(const [key,label] of Object.entries(data.categories)){const o=el('option',label,select);o.value=key;}
-  select.value=s.category;select.onchange=()=>{s.category=select.value;folded.delete(s.category);change();drawMenu();};
+  select.value=s.category;select.onchange=()=>{s.category=select.value;folded.delete(s.category);updateSlug();change();drawMenu();};
   const tools=controls(panel);
   button(tools,'+ Категория',()=>{const name=prompt('Название новой категории')?.trim();if(!name)return;
     const key='cat-'+crypto.randomUUID();data.categories[key]=name;s.category=key;change();render();});
@@ -262,7 +316,9 @@ function render() {
   });
 }
 function drawPrice(panel){
-  const s=data.conditions[service];el('h2',s.title.join(' '),panel);
+  const s=data.conditions[service];
+  if(!s){el('p','В прайсе пока нет категорий.',panel);return;}
+  el('h2',s.title.join(' '),panel);
   el('h3','Название и стоимость',panel);
   field(panel,'Заголовок · каждая строка отдельно',s.title.join('\n'),v=>{s.title=v.split('\n');drawMenu();},true);
   field(panel,'Стоимость и вводный текст',s.intro,v=>s.intro=v,true);
@@ -277,7 +333,12 @@ function drawPrice(panel){
   el('h3','Примечание',panel);
   field(panel,'Заголовок примечания',s.footerTitle,v=>s.footerTitle=v||null);
   field(panel,'Примечание · пустая строка разделяет абзацы',s.footer.join('\n\n'),v=>s.footer=v.split('\n\n'),true);
+  button(panel,'Удалить категорию прайса',()=>{
+    if(!confirm('Удалить «'+s.title.join(' ')+'» из прайса при публикации?'))return;
+    delete data.conditions[service];service=Object.keys(data.conditions)[0];change();render();
+  });
 }
+for(const id of Object.keys(pageFields))$(id+'Tab').onclick=()=>{mode=id;render();};
 $('shootTab').onclick=()=>{mode='shoots';render();};
 $('priceTab').onclick=()=>{mode='price';render();};
 $('publish').onclick=async()=>{
@@ -290,6 +351,7 @@ $('publish').onclick=async()=>{
     const parent=await api(repo+'/git/commits/'+base);
     const entries=[];
     const used=new Set(data.shoots.flatMap(s=>[s.cover,...(s.frames||[])]));
+    for(const page of Object.values(data.pages))used.add(page.image);
     const files=Object.entries(photos).filter(([name])=>used.has(name));
     for(const [i,[name,file]] of files.entries()){
       status('Загрузка фотографии '+(i+1)+' из '+files.length);

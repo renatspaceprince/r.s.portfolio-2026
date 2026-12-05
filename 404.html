@@ -1,0 +1,5 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Страница не найдена</title>
+<script>
+const route = location.pathname.match(/^(.*?\/)((?:portfolio|terms|about)(?:\/.*)?)$/);
+if (route) location.replace(route[1]+'?route='+encodeURIComponent(route[2]+location.search));
+</script><h1>Страница не найдена</h1></html>

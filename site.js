@@ -7,6 +7,8 @@ const escapeText = value => value.replace(/[&<>"']/g, char => ({
 const { categories, shoots, conditions, allOrder } = JSON.parse(
   JSON.stringify(portfolioContent), (_, value) => typeof value === 'string' ? escapeText(value) : value
 );
+const pages = JSON.parse(JSON.stringify(readPages(portfolioContent)), (_, v) => typeof v === 'string' ? escapeText(v) : v);
+const lineBreaks = text => text.replace(/\n/g, '<br>');
 const shootsById = new Map(shoots.map(shoot => [shoot.id, shoot]));
 const orderedIds = new Set([...allOrder, ...shootsById.keys()]);
 const allWorks = Array.from(orderedIds, id => shootsById.get(id)).filter(Boolean);
@@ -23,7 +25,7 @@ const selection = [
   ['catalog', 'Заполнить карточки товаров на сайте', 'Каталог товаров / МП'],
   ['editorial', 'Представить коллекцию или запустить рекламу', 'Имиджевая съёмка'],
   ['food', 'Обновить меню или снять рекламу ресторана', 'Фуд-фотография'],
-];
+].filter(([id]) => Object.hasOwn(conditions, id));
 
 const mainPages = [
   ['about', 'обо мне'],
@@ -32,13 +34,14 @@ const mainPages = [
 ];
 
 const site = document.querySelector('#site');
-const path = (...segments) => '#/' + segments.filter(Boolean).join('/');
+const slugs = resolveSlugs(portfolioContent.shoots);
+const path = (page, group, id) => rootPath + [page,group,id && slugs.get(id)].filter(Boolean).map(encodeURIComponent).join('/');
 const current = (active) => active ? ' aria-current="page"' : '';
 const list = (label, className, body) => `<nav class="${className}" aria-label="${label}">${body}</nav>`;
 const link = (href, label, active = false) => `<a href="${href}"${current(active)}>${label}</a>`;
 const lines = (items) => items.map(line => `<span>${line}</span>`).join(' ');
 const photo = (file, alt = '', lazy = false) =>
-  `<img class="photo" src="./assets/${file}" alt="${alt}"${lazy ? ' loading="lazy"' : ''}>`;
+  `<img class="photo" draggable="false" src="./assets/${file}" alt="${alt}"${lazy ? ' loading="lazy"' : ''}>`;
 
 const contactLinks = `<span class="contact-links">
   <a href="https://t.me/renatspaceprince" target="_blank" rel="noopener noreferrer">telegram</a>
@@ -47,19 +50,20 @@ const contactLinks = `<span class="contact-links">
   </span>`;
 
 const contacts = `<address class="upper contacts">
-  ${link(path(), 'Егоров Ренат')}
+  ${link(path(), pages.about.last+' '+pages.about.first)}
   ${contactLinks}
 </address>`;
 
 function readRoute() {
-  const [route, query] = location.hash.split('?');
-  const [page, section, shootId, ...rest] = route.replace(/^#\/?/, '').split('/');
+  const route = location.pathname.slice(rootPath.length).replace(/\/$/,'');
+  const query = location.search;
+  const [page, section, shootId, ...rest] = route.split('/');
   if (rest.length || !['about', 'portfolio', 'terms'].includes(page)) return { page: 'home' };
   if (page === 'about') return { page };
 
   const validSection = page === 'terms' ? Object.hasOwn(conditions, section) : Object.hasOwn(categories, section);
   const category = validSection ? section : '';
-  const shoot = page === 'portfolio' && shoots.find(item => item.id === shootId && item.category === category);
+  const shoot = page === 'portfolio' && shoots.find(item => slugs.get(item.id) === shootId && item.category === category);
   return { page, category, shoot, fromAll: !!shoot && new URLSearchParams(query).get('from') === 'all' };
 }
 
@@ -70,8 +74,8 @@ function mainNav(page) {
 
 function categoryNav(page, category) {
   const terms = page === 'terms';
-  const entries = Object.entries(categories).filter(([id]) => !terms || Object.hasOwn(conditions, id));
-  if (terms) entries.unshift(['creative', 'креатив / организация']);
+  const entries = terms ? Object.entries(conditions).filter(([id]) => id !== 'creative').map(([id,s]) => [id, categories[id] || s.title.join(' ')]) : Object.entries(categories);
+  if (terms && conditions.creative) entries.unshift(['creative', 'креатив / организация']);
   return list('Разделы', 'upper categories', entries.map(([id, label]) =>
     link(path(page, id), label, id === category)).join(''));
 }
@@ -129,13 +133,16 @@ function termsOverview() {
   </div>`;
 }
 
+function serviceDescription(category, text) {
+  return category === 'food' ? text.replace(/[,][ \t]*(?:\n[ \t]*)?(команда или модели)/i, ',<br>$1') : text;
+}
 function termsDetail(category) {
   const service = conditions[category];
   return `<article class="terms-detail" data-category="${category}">
     <header><a class="terms-back" href="${path('terms')}">назад к условиям</a><h1 class="serif">${lines(service.title)}</h1><p>${service.intro}</p></header>
     <div class="service-sections">
       ${service.sections.map(([title, description]) => `<section>
-        <h2>${title}</h2><p>${description}</p>
+        <h2>${title}</h2><p>${serviceDescription(category,description)}</p>
       </section>`).join('')}
     </div>
     <footer>${service.footerTitle ? `<h2>${service.footerTitle}</h2>` : ''}${service.footer.map(text => `<p>${text}</p>`).join('')}</footer>
@@ -144,16 +151,16 @@ function termsDetail(category) {
 
 const bookingButton = '<button class="booking-button" type="button" aria-haspopup="dialog" aria-controls="booking">заказать съемку</button>';
 
-const servicesCopy = `<p>разработка креативов<br>продюсирование<br>и проведение</p>
-  <p class="muted">имиджевых каталожных<br>персональных и контент<span class="services-end">— съёмок</span></p>`;
+const bio = pages.about;
+const servicesCopy = `<p>${lineBreaks(bio.services)}</p><p class="muted">${lineBreaks(bio.formats)}<span class="services-end">${bio.ending}</span></p>`;
 
 function about() {
-  return `<div class="about-portrait">${photo('portrait-about.jpg', 'Портрет Рената Егорова')}</div>
+  return `<div class="about-portrait">${photo(bio.image, bio.first+' '+bio.last)}</div>
     <div class="about-services">${servicesCopy}</div>
-    <h1 class="about-name">Ренат <em>Егоров</em></h1>
+    <h1 class="about-name">${bio.first} <em>${bio.last}</em></h1>
     <div class="about-bottom"><div class="about-clients">
-      <p>${lines(['За 5+ лет опыта поработал', 'с такими проектами, как:'])}</p>
-      <p class="muted">MIXIT, Буквоед, Улыбка радуги, Пассворк, РЖД, Шоколадница, VOSQ, Доска треска, Alena Malygina, Правда севера, почтовая контора, roomi</p>
+      <p>${lines(bio.experience.split('\n'))}</p>
+      <p class="muted">${bio.clients}</p>
     </div>${bookingButton}</div>`;
 }
 
@@ -207,12 +214,12 @@ site.addEventListener('click', event => {
     applyColumns(grid, galleryColumns);
     return;
   }
-  const anchor = event.target.closest('a[href^="#/"]');
-  if (!anchor) return;
+  const anchor = event.target.closest('a[href]');
+  if (!anchor || anchor.origin !== location.origin || anchor.target || !anchor.pathname.startsWith(rootPath)) return;
   event.preventDefault();
   if (anchor.matches('.back') && history.state?.portfolioStep) { history.back(); return; }
-  if (anchor.hash !== location.hash) {
-    history.pushState({portfolioStep:true}, '', anchor.hash);
+  if (anchor.href !== location.href) {
+    history.pushState({portfolioStep:true}, '', anchor.href);
     render();
   }
 });
@@ -225,7 +232,7 @@ async function render() {
     renderMobile(state);
     previousPage = undefined;
     previousCategory = undefined;
-    previousRoute = location.hash;
+    previousRoute = location.href;
     return;
   }
   const menus = [];
@@ -261,7 +268,7 @@ async function render() {
   let lower = '';
   let body = '';
 
-  if (page === 'home') body = `<div class="hero">${photo('hero-hd.jpg')}<h1>spaceprince</h1></div>`;
+  if (page === 'home') body = `<div class="hero">${photo(pages.home.image)}<h1>${pages.home.title}</h1></div>`;
   if (page === 'about') body = about();
   if (page === 'portfolio') {
     upper = categoryNav(page, category);
@@ -270,13 +277,13 @@ async function render() {
   }
   if (page === 'terms') {
     upper = categoryNav(page, category);
-    if (category && category !== 'creative') lower = previewStrip(category);
-    body = category ? termsDetail(category) : termsOverview();
+    if (categories[category] && servicePreviews[category]) lower = previewStrip(category);
+    body = (category ? termsDetail(category) : termsOverview()) + bookingButton;
   }
 
 
   site.innerHTML = `<div class="layout page-${page}">
-    <aside class="sidebar">${mainNav(page)}${upper}${lower}${page === 'terms' || page === 'home' ? bookingButton : ''}</aside>
+    <aside class="sidebar">${mainNav(page)}${upper}${lower}${page === 'home' ? bookingButton : ''}</aside>
     <main id="content" class="content" tabindex="-1">${body}</main>
   </div>`;
 
@@ -303,15 +310,15 @@ async function render() {
   previousPage = page;
   const heading = site.querySelector('h1').textContent;
   document.title = page === 'home' ? 'spaceprince — Егоров Ренат' : `${heading} · spaceprince`;
-  if (previousRoute !== undefined && previousRoute !== location.hash) {
+  if (previousRoute !== undefined && previousRoute !== location.href) {
     window.scrollTo(0, 0);
     const destination = [...site.querySelectorAll('a[aria-current]')]
-      .find(anchor => anchor.hash === location.hash);
+      .find(anchor => anchor.href === location.href);
     if (keyboardFocus) (destination || site.querySelector('main')).focus({ preventScroll: true });
   }
-  previousRoute = location.hash;
+  previousRoute = location.href;
 }
 
 mobileViewport.addEventListener('change', render);
-window.addEventListener('hashchange', render);
+window.addEventListener('popstate', render);
 render();

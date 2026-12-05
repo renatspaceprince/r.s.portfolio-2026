@@ -6,10 +6,9 @@ const mobileAction = (href, label) => '<a class="m-action" href="'+href+'">'+lab
 const mobileOrder = '<button class="booking-button m-action" type="button" aria-haspopup="dialog">Заказать съёмку</button>';
 
 function mobileAbout() {
-  return `<div class="m-bio">${photo('portrait-about.jpg','Ренат Егоров')}<div>
-    <h1>Ренат Егоров</h1>${servicesCopy}</div></div>
-    <div class="m-clients">За 5+ лет опыта поработал<br>с такими проектами, как:
-    <p>MIXIT, Буквоед, Улыбка радуги, Пассворк, РЖД, Шоколадница, VOSQ, Доска треска, Alena Malygina, Правда севера, почтовая контора, roomi</p></div>
+  return `<div class="m-bio">${photo(bio.image,bio.first+' '+bio.last)}<div>
+    <h1>${bio.first} ${bio.last}</h1>${servicesCopy}</div></div>
+    <div class="m-clients">${lineBreaks(bio.experience)}<p>${bio.clients}</p></div>
     <div class="m-contact">Контакты для связи:${contactLinks}</div>
     <div class="m-about-actions">${mobileAction(path('portfolio'),'<span class="action-label">смотреть <span>портфолио</span></span>')}${mobileAction(path('terms'),'<span class="action-label">перейти <span>к&nbsp;условиям</span></span>')}</div>`;
 }
@@ -18,19 +17,19 @@ const mobileServiceNames = { personal: 'персональная/контент'
 
 function mobileTerms(category) {
   if (!category) {
-    const options = [...selection,['creative','Не входит в указанную стоимость съёмки','Креатив и организация']];
+    const options = [...selection,['creative','Не входит в указанную стоимость съёмки','Креатив и организация']].filter(([id]) => Object.hasOwn(conditions,id));
     return `<h1>Какую съёмку выбрать?</h1>${options.map(([id,description,title]) =>
       `<a class="m-option" href="${path('terms',id)}"><strong>${mobileServiceNames[id] || title}</strong><span>${description}</span></a>`).join('')}
       <section><h2>Не нашли подходящий формат?</h2><p>Свяжитесь со мной, я предложу формат под вашу задачу и индивидуально рассчитаю стоимость.</p></section>${mobileOrder}`;
   }
   const service = conditions[category];
   const sections = service.sections.map(([title,description]) => {
-    if (category !== 'food') return `<section><h2>${title}</h2><p>${description}</p></section>`;
+    if (category !== 'food') return `<section><h2>${title}</h2><p>${serviceDescription(category,description)}</p></section>`;
     const [name, price] = title.split(/\s+\/\s+/);
-    return `<details><summary><strong>${name}</strong>${price || ''}</summary><p>${description}</p></details>`;
+    return `<details><summary><strong>${name}</strong>${price || ''}</summary><p>${serviceDescription(category,description)}</p></details>`;
   }).join('');
   return `<h1>${mobileServiceNames[category] || service.title.join(' ')}</h1><p>${service.intro}</p>${sections}<section>${service.footerTitle ? '<h2>'+service.footerTitle+'</h2>' : ''}${service.footer.map(t=>'<p>'+t+'</p>').join('')}</section>
-    ${servicePreviews[category] ? '<a class="strip" aria-label="Посмотреть съёмки" href="'+path('portfolio',category)+'">'+servicePreviews[category].map(f=>photo(f)).join('')+'</a>' : ''}${mobileOrder}`;
+    ${categories[category] && servicePreviews[category] ? '<a class="strip" aria-label="Посмотреть съёмки" href="'+path('portfolio',category)+'">'+servicePreviews[category].map(f=>photo(f)).join('')+'</a>' : ''}${mobileOrder}`;
 }
 
 function mobileMenu(group) {
@@ -48,7 +47,7 @@ function mobileMenu(group) {
 
 function renderMobile({page,category,shoot,fromAll}) {
   let body;
-  if (page==='home') body = `${photo('hero-hd.jpg','')}<h1>Ренат<br>Егоров</h1>${mobileAction(path('portfolio'),'Смотреть портфолио')}`;
+  if (page==='home') body = `${photo(pages.home.image,'')}<h1>${lineBreaks(pages.home.mobileTitle)}</h1>${mobileAction(path('portfolio'),'Смотреть портфолио')}`;
   if (page==='about') body = mobileAbout();
   if (page==='terms') body = mobileTerms(category);
   if (page==='portfolio') {
