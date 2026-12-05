@@ -512,3 +512,6 @@ body:has(.frame-viewer[open]) { overflow:hidden; }
   .page-terms .content > :first-child { min-height:0; flex:1 0 auto; margin-bottom:1.5rem; }
   .page-terms .content > .booking-button { position:static; flex:none; align-self:flex-end; margin:0 8.3333% var(--top); }
 }
+
+.more .strip a { display:block; min-width:0; }
+.more > a { margin-top:.625rem; }

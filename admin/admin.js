@@ -5,6 +5,7 @@ const branch = 'gh-pages';
 const prefix = 'const portfolioContent = ';
 const $ = id => document.getElementById(id);
 let token = '', data, base, selected, service, mode = 'shoots', dirty = false;
+let published, previewSnapshot;
 let photos = {}, urls = {}, saved = Promise.resolve(), drag = null;
 const db = new Promise((resolve,reject) => {
   const req = indexedDB.open('rs-portfolio-2026-editor',1);
@@ -60,9 +61,13 @@ $('auth').onsubmit = async e => {
     data=JSON.parse(raw.slice(prefix.length).trim().replace(/;$/,''));
     base=current;
     const draft=await storage('get');
-    if(draft && draft.base!==base && !confirm('Есть черновик от предыдущей версии. Загрузить свежую версию и удалить старый черновик?')) throw Error('Вход отменён. Черновик сохранён.');
-    if(draft && draft.base===base){({data,photos}=draft);dirty=true;}
-    else if(draft) await storage('delete');
+    data.pages=readPages(data);
+    published=structuredClone(data);
+    if(draft){
+      draft.data.pages=readPages(draft.data);
+      const choice=await chooseDraft(draft);
+      if(choice==='resume'){data=draft.data;photos=draft.photos;base=draft.base;dirty=true;}
+    }
     data.pages=readPages(data);
     selected=data.shoots[0]?.id;service=Object.keys(data.conditions)[0];
     $('login').hidden=true;$('workspace').hidden=false;
@@ -71,6 +76,76 @@ $('auth').onsubmit = async e => {
   finally{$('auth').querySelector('button').disabled=false;}
 };
 $('logout').onclick=async()=>{try{await saved;location.reload();}catch{status('Не удалось сохранить черновик. Вкладка открыта.');}};
+function describeChanges(target, before, after){
+  target.replaceChildren();
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  function group(label,oldValues,newValues,name){
+    for(const key of new Set([...Object.keys(oldValues),...Object.keys(newValues)])){
+      const old=oldValues[key],now=newValues[key];
+      if(same(old,now))continue;
+      const heading=label+' · '+name(now??old);
+      if(!old || !now || typeof now==='string'){
+        el('p',heading+' — '+(old===undefined?'добавлено':now===undefined?'удалено':old+' → '+now),target);
+        continue;
+      }
+      const details=el('details',null,target);
+      el('summary',heading,details);
+      const labels={category:'Категория',name:'Название',slug:'Адрес',cover:'Обложка',frames:'Кадры',title:'Заголовок',intro:'Стоимость и вводный текст',sections:'Условия',footer:'Примечание',footerTitle:'Заголовок примечания',photos:'Фотографии'};
+      for(const field of new Set([...Object.keys(old),...Object.keys(now)])){
+        if(same(old[field],now[field]))continue;
+        if(['photos','frames'].includes(field)){
+          const fallback=field==='photos'?defaultServicePhotos[key]||[]:[old.cover];
+          const a=old[field]||fallback,b=now[field]||[];
+          el('p',labels[field]+' · '+a.length+' → '+b.length+' кадров'+(a.length===b.length?' (изменились состав или порядок)':''),details);
+        }else if(field==='cover')el('p','Изменена обложка',details);
+        else {
+          const format=v=>Array.isArray(v)?v.flat().join(' · '):v||'—';
+          el('p',(labels[field]||field)+' · '+format(old[field])+' → '+format(now[field]),details);
+        }
+      }
+    }
+  }
+  group('Категория',before.categories,after.categories,v=>v);
+  const keyed=items=>Object.fromEntries(items.map(item=>[item.id,item]));
+  group('Съёмка',keyed(before.shoots),keyed(after.shoots),s=>s.name);
+  group('Прайс',before.conditions,after.conditions,s=>s.title.join(' '));
+  for(const [id,title] of [['home','Главная'],['about','Обо мне']]){
+    for(const [key,value] of Object.entries(after.pages[id])){
+      if(value===before.pages[id][key])continue;
+      const label=pageFields[id].find(([k])=>k===key)?.[1] || 'Фотография';
+      el('p',title+' · '+label+(key==='image'?' заменена':' — '+value),target);
+    }
+  }
+  if(!same(before.allOrder,after.allOrder))el('p','Изменился список или порядок съёмок в портфолио',target);
+  if(!target.children.length)el('p','Отличий от опубликованной версии нет.',target);
+}
+function chooseDraft(draft){
+  const dialog=$('draftDialog');
+  describeChanges($('draftList'),published,draft.data);
+  $('draftNote').textContent=draft.base===base?'Изменения сохранены в этом браузере. Если открыть актуальную версию, прежний черновик сохранится до первой новой правки.':'Сайт обновился после создания черновика. Старый черновик доступен для просмотра, его публикация защищена от перезаписи новой версии.';
+  $('draftPreview').onclick=()=>review(draft.data,draft.photos);
+  return new Promise(resolve=>{
+    dialog.oncancel=e=>e.preventDefault();
+    for(const choice of ['resume','fresh'])$(choice).onclick=()=>{dialog.close();resolve(choice);};
+    dialog.showModal();
+  });
+}
+function review(content,blobs){
+  describeChanges($('reviewList'),published,content);
+  const images=Object.fromEntries(Object.entries(blobs).map(([key,blob])=>[key,URL.createObjectURL(blob)]));
+  previewSnapshot={data:structuredClone(content),images};
+  const page=mode==='price'?'terms/'+(service||''):mode==='about'?'about':mode==='home'?'':'portfolio';
+  $('previewFrame').src='../'+page+'?preview=draft';
+  $('reviewDialog').showModal();
+}
+window.getPortfolioPreview=source=>source===$('previewFrame').contentWindow?previewSnapshot:null;
+$('review').onclick=()=>review(data,photos);
+$('closeReview').onclick=()=>$('reviewDialog').close();
+$('reviewDialog').onclose=()=>{
+  $('previewFrame').removeAttribute('src');
+  for(const url of Object.values(previewSnapshot.images))URL.revokeObjectURL(url);
+  previewSnapshot=null;
+};
 function el(tag,text,parent) {
   const n=document.createElement(tag);
   if(text!=null)n.textContent=text;
@@ -398,7 +473,7 @@ $('publish').onclick=async()=>{
     const tree=await api(repo+'/git/trees','POST',{base_tree:parent.tree.sha,tree:entries});
     const commit=await api(repo+'/git/commits','POST',{message:'Обновить портфолио и прайс',tree:tree.sha,parents:[base]});
     await api(repo+'/git/refs/heads/'+branch,'PATCH',{sha:commit.sha,force:false});
-    base=commit.sha;dirty=false;await storage('delete');
+    base=commit.sha;published=structuredClone(data);dirty=false;await storage('delete');
     // Keep object URLs available while Pages is building this version.
     photos={};$('publish').disabled=true;
     status('Версия сохранена в GitHub. GitHub Pages обновит сайт после сборки.');

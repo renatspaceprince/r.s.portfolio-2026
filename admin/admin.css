@@ -9,3 +9,6 @@ aside>button{background:var(--tint);color:var(--accent)}aside summary,.block sum
 @media(max-width:760px){header{padding:14px 18px}main{padding:14px 12px}.toolbar{gap:5px}.toolbar nav button,.toolbar>button{font-size:14px;padding:10px}.columns{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:38svh}article{scroll-margin:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card .controls{gap:3px;margin:4px}.card .controls button{font-size:12px;min-height:40px;padding:4px}.card small{margin:6px}.drop{padding:10px}#login{margin:16px 0}#status{font-size:14px}.columns>*{min-width:0}}
 
 .columns.page-editor{grid-template-columns:minmax(0,1fr)}.page-preview{width:min(100%,320px);max-height:300px;object-fit:contain;object-position:left}
+
+dialog{border:0;border-radius:20px;padding:22px;max-width:min(95vw,680px);max-height:90dvh;overflow:auto}dialog::backdrop{background:#12132288}
+#reviewDialog{width:96vw;max-width:1440px}#previewFrame{display:block;width:100%;height:65dvh;border:1px solid var(--line);margin-top:12px}#reviewList,#draftList{max-height:18dvh;overflow:auto}dialog header{padding:0 0 12px}

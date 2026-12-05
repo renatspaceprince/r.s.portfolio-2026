@@ -36,7 +36,7 @@ const list = (label, className, body) => `<nav class="${className}" aria-label="
 const link = (href, label, active = false) => `<a href="${href}"${current(active)}>${label}</a>`;
 const lines = (items) => items.map(line => `<span>${line}</span>`).join(' ');
 const photo = (file, alt = '', lazy = false) =>
-  `<img class="photo" draggable="false" src="./assets/${file}" alt="${alt}"${lazy ? ' loading="lazy"' : ''}>`;
+  `<img class="photo" draggable="false" src="${window.editorPreview?.images[file] || './assets/'+file}" alt="${alt}"${lazy ? ' loading="lazy"' : ''}>`;
 
 const contactLinks = `<span class="contact-links">
   <a href="https://t.me/renatspaceprince" target="_blank" rel="noopener noreferrer">telegram</a>
@@ -86,8 +86,8 @@ function previewStrip(category) {
   const files=servicePhotos(conditions,category);
   if(!files.length)return '';
   const destination=path('portfolio',categories[category] ? category : '');
-  return `<div class="more"><a href="${destination}" aria-label="Посмотреть съёмки: ${conditions[category].title.join(' ')}">
-    <div class="strip">${files.map(file=>photo(file)).join('')}</div><span>см. больше</span></a></div>`;
+  return `<div class="more"><div class="strip">${files.map((file,i)=>link(destination,photo(file,'Открыть портфолио · '+conditions[category].title.join(' ')+', фото '+(i+1)))).join('')}</div>
+    ${link(destination,'см. больше')}</div>`;
 
 }
 
@@ -213,6 +213,7 @@ site.addEventListener('click', event => {
   }
   const anchor = event.target.closest('a[href]');
   if (!anchor || anchor.origin !== location.origin || anchor.target || !anchor.pathname.startsWith(rootPath)) return;
+  if(anchor.closest('.more,.m-terms .strip') && !window.editorPreview)return;
   event.preventDefault();
   if (anchor.matches('.back') && history.state?.portfolioStep) { history.back(); return; }
   if (anchor.href !== location.href) {
