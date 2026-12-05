@@ -17,7 +17,7 @@ function updatePageMetadata({page,category,shoot}) {
 }
 
 function readRoute() {
-  const route = location.pathname.slice(rootPath.length).replace(/\/$/,'');
+  const route = location.pathname.slice(rootPath.length).replace(/(?:^|\/)index\.html$/,'').replace(/\/$/,'');
   const query = location.search;
   const [page, section, shootId, ...rest] = route.split('/');
   if (rest.length || !['about', 'portfolio', 'terms'].includes(page)) return { page: 'home' };
@@ -126,7 +126,7 @@ async function render() {
   }
   const keyboardFocus = document.activeElement?.matches('a:focus-visible');
   if (previousRoute !== undefined || !site.firstElementChild || window.editorPreview || state.fromAll ||
-      site.dataset.staticPage !== location.pathname) {
+      site.dataset.staticPage !== location.pathname.replace(/index\.html$/,'')) {
     site.innerHTML = desktopMarkup(state);
   }
 
