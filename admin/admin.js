@@ -45,6 +45,34 @@ function toBase64(bytes) {
   return btoa(s);
 }
 const head = async () => (await api(repo+'/git/ref/heads/'+branch)).object.sha;
+async function readContent(ref){
+  const file=await api(repo+'/contents/content.js?ref='+encodeURIComponent(ref));
+  const raw=unbase64(file.content);
+  if(!raw.startsWith(prefix))throw Error('Не удалось прочитать данные сайта.');
+  const content=JSON.parse(raw.slice(prefix.length).trim().replace(/;$/,''));
+  content.pages=readPages(content);
+  return content;
+}
+function mergeContent(old,local,remote,path=[]){
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if(same(old,remote)||same(local,remote))return local;
+  if(same(old,local))return remote;
+  if(path.length===1 && path[0]==='shoots'){
+    const keyed=list=>Object.fromEntries(list.map(s=>[s.id,s]));
+    const items=mergeContent(keyed(old),keyed(local),keyed(remote),['Карточки съёмок']);
+    const ids=list=>list.map(s=>s.id);
+    return mergeContent(ids(old),ids(local),ids(remote),['Порядок съёмок']).map(id=>items[id]);
+  }
+  if([old,local,remote].every(v=>v && typeof v==='object' && !Array.isArray(v))){
+    const result={};
+    for(const key of new Set([...Object.keys(local),...Object.keys(remote)])){
+      const value=mergeContent(old[key],local[key],remote[key],[...path,key]);
+      if(value!==undefined)result[key]=value;
+    }
+    return result;
+  }
+  throw Error('Одно и то же поле изменено на сайте и в черновике («'+path.join(' / ')+'»). Черновик сохранён.');
+}
 $('auth').onsubmit = async e => {
   e.preventDefault();
   $('auth').querySelector('button').disabled=true;
@@ -55,10 +83,7 @@ $('auth').onsubmit = async e => {
     const info=await api(repo);
     if(!info.permissions?.push) throw Error('Для этого репозитория нужен доступ на запись.');
     const current=await head();
-    const file=await api(repo+'/contents/content.js?ref='+current);
-    const raw=unbase64(file.content);
-    if(!raw.startsWith(prefix)) throw Error('Не удалось прочитать данные сайта.');
-    data=JSON.parse(raw.slice(prefix.length).trim().replace(/;$/,''));
+    data=await readContent(current);
     base=current;
     const draft=await storage('get');
     data.pages=readPages(data);
@@ -122,7 +147,7 @@ function describeChanges(target, before, after){
 function chooseDraft(draft){
   const dialog=$('draftDialog');
   describeChanges($('draftList'),published,draft.data);
-  $('draftNote').textContent=draft.base===base?'Изменения сохранены в этом браузере. Если открыть актуальную версию, прежний черновик сохранится до первой новой правки.':'Сайт обновился после создания черновика. Старый черновик доступен для просмотра, его публикация защищена от перезаписи новой версии.';
+  $('draftNote').textContent=draft.base===base?'Изменения сохранены в этом браузере. Если открыть актуальную версию, прежний черновик сохранится до первой новой правки.':'Сайт обновился после создания черновика. Можно продолжить работу с черновиком. При публикации админка сравнит изменения.';
   $('draftPreview').onclick=()=>review(draft.data,draft.photos);
   return new Promise(resolve=>{
     dialog.oncancel=e=>e.preventDefault();
@@ -456,8 +481,15 @@ $('publish').onclick=async()=>{
     for(const s of data.shoots)if(!s.name.trim()||!s.cover)throw Error('Добавьте название и фотографию для каждой съёмки.');
     if(Object.values(data.conditions).some(s=>!s.title.join('').trim()))throw Error('Заполните заголовок каждого раздела прайса.');
     await saved.catch(()=>{});
-    if(await head()!==base)throw Error('На сайте появилась другая версия. Публикация остановлена, чтобы сохранить чужие изменения.');
-    const parent=await api(repo+'/git/commits/'+base);
+    const current=await head();
+    let next=data;
+    if(current!==base){
+      const [old,remote]=await Promise.all([readContent(base),readContent(current)]);
+      next=mergeContent(old,data,remote);
+      if(next.shoots.some(s=>!Object.hasOwn(next.categories,s.category)))
+        throw Error('Категория одной из съёмок удалена в другой версии. Черновик сохранён.');
+    }
+    const parent=await api(repo+'/git/commits/'+current);
     const entries=[];
     const used=new Set(data.shoots.flatMap(s=>[s.cover,...(s.frames||[])]));
     for(const service of Object.values(data.conditions))for(const file of service.photos || [])used.add(file);
@@ -469,11 +501,11 @@ $('publish').onclick=async()=>{
       entries.push({path:'assets/'+name,type:'blob',mode:'100644',sha:blob.sha});
     }
     status('Сохранение версии в GitHub…');
-    entries.push({path:'content.js',type:'blob',mode:'100644',content:prefix+JSON.stringify(data,null,2)+';\n'});
+    entries.push({path:'content.js',type:'blob',mode:'100644',content:prefix+JSON.stringify(next,null,2)+';\n'});
     const tree=await api(repo+'/git/trees','POST',{base_tree:parent.tree.sha,tree:entries});
-    const commit=await api(repo+'/git/commits','POST',{message:'Обновить портфолио и прайс',tree:tree.sha,parents:[base]});
+    const commit=await api(repo+'/git/commits','POST',{message:'Обновить портфолио и прайс',tree:tree.sha,parents:[current]});
     await api(repo+'/git/refs/heads/'+branch,'PATCH',{sha:commit.sha,force:false});
-    base=commit.sha;published=structuredClone(data);dirty=false;await storage('delete');
+    base=commit.sha;data=next;render();published=structuredClone(data);dirty=false;await storage('delete');
     // Keep object URLs available while Pages is building this version.
     photos={};$('publish').disabled=true;
     status('Версия сохранена в GitHub. GitHub Pages обновит сайт после сборки.');
