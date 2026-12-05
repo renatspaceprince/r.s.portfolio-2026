@@ -29,12 +29,13 @@ function seoText(value) {
   return String(value ?? '').replace(/\s+/g,' ').trim();
 }
 
-function pageMetadata(content, page, category, id, slugs = resolveSlugs(content.shoots)) {
+function pageMetadata(content, page, category, id, slugs = resolveSlugs(content.shoots), categorySlugs = resolveCategorySlugs(content)) {
   const pages = readPages(content);
   const name = seoText(pages.about.first+' '+pages.about.last);
   const shoot = id && content.shoots.find(item => item.id === id);
   const key = id ? 'shoot:'+id : [page,category].filter(Boolean).join(':');
-  const segments = page === 'home' ? [] : [page,category,shoot && slugs.get(id)].filter(Boolean);
+  const section = page === 'portfolio' ? categorySlugs.get(category) : category;
+  const segments = page === 'home' ? [] : [page,section,shoot && slugs.get(id)].filter(Boolean);
   const pathname = '/' + (segments.length ? segments.map(encodeURIComponent).join('/')+'/' : '');
   const url = siteOrigin+pathname;
   const kind = workKinds[category] || seoText(content.categories[category]) || 'Фотосъёмка';

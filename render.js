@@ -34,7 +34,8 @@ function createRenderer(contentData, rootPath, images = {}) {
   ];
 
   const slugs = resolveSlugs(contentData.shoots);
-  const path = (page, group, id) => rootPath + [page,group,id && slugs.get(id)].filter(Boolean).map(encodeURIComponent).join('/') + (page ? '/' : '');
+  const categorySlugs = resolveCategorySlugs(contentData);
+  const path = (page, group, id) => rootPath + [page,page === 'portfolio' ? categorySlugs.get(group) : group,id && slugs.get(id)].filter(Boolean).map(encodeURIComponent).join('/') + (page ? '/' : '');
   const current = (active) => active ? ' aria-current="page"' : '';
   const list = (label, className, body) => `<nav class="${className}" aria-label="${label}">${body}</nav>`;
   const link = (href, label, active = false) => `<a href="${href}"${current(active)}>${label}</a>`;
@@ -186,6 +187,6 @@ function createRenderer(contentData, rootPath, images = {}) {
       <main id="content" class="content" tabindex="-1">${body}</main>
     </div>`;
   }
-  return {categories, shoots, conditions, allWorks, pages, slugs, path, photo, lineBreaks, selection,
+  return {categories, shoots, conditions, allWorks, pages, slugs, categorySlugs, path, photo, lineBreaks, selection,
     contactLinks, bio, servicesCopy, serviceDescription, photos, desktopMarkup};
 }

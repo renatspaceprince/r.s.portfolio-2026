@@ -2,7 +2,7 @@
 
 const site = document.querySelector('#site');
 const {
-  categories, shoots, conditions, allWorks, pages, slugs, path, photo, lineBreaks, selection,
+  categories, shoots, conditions, allWorks, pages, slugs, categorySlugs, path, photo, lineBreaks, selection,
   contactLinks, bio, servicesCopy, serviceDescription, photos, desktopMarkup
 } = createRenderer(portfolioContent, rootPath, window.editorPreview?.images);
 
@@ -23,8 +23,8 @@ function readRoute() {
   if (rest.length || !['about', 'portfolio', 'terms'].includes(page)) return { page: 'home' };
   if (page === 'about') return { page };
 
-  const validSection = page === 'terms' ? Object.hasOwn(conditions, section) : Object.hasOwn(categories, section);
-  const category = validSection ? section : '';
+  const category = page === 'terms' ? (Object.hasOwn(conditions,section) ? section : '') :
+    ([...categorySlugs].find(([,slug])=>section===slug)?.[0] || '');
   const shoot = page === 'portfolio' && shoots.find(item => slugs.get(item.id) === shootId && item.category === category);
   return { page, category, shoot, fromAll: !!shoot && (history.state?.fromAll || new URLSearchParams(query).get('from') === 'all') };
 }

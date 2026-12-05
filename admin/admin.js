@@ -377,10 +377,15 @@ function drawSeo(panel){
   const snippetDescription=el('p',metadata.description,snippet);
 }
 function addCategory() {
+  if(createCategory()){change();render();}
+}
+function createCategory() {
   const name=prompt('Название новой категории')?.trim();
   if(!name)return;
-  data.categories['cat-'+crypto.randomUUID()]=name;
-  change();render();
+  const id='cat-'+crypto.randomUUID();
+  data.categories[id]=name;
+  (data.categorySlugs ??= {})[id]=resolveCategorySlugs(data).get(id);
+  return id;
 }
 function deleteCategory(id) {
   const count=data.shoots.filter(s=>s.category===id).length;
@@ -389,6 +394,7 @@ function deleteCategory(id) {
   data.shoots=data.shoots.filter(s=>!removed.has(s.id));
   data.allOrder=data.allOrder.filter(id=>!removed.has(id));
   delete data.categories[id];
+  if(data.categorySlugs)delete data.categorySlugs[id];
   if(removed.has(selected))selected=data.shoots[0]?.id;
   change();render();
 }
@@ -456,15 +462,15 @@ function render() {
   function updateSlug(){
     const slug=resolveSlugs(data.shoots).get(s.id);
     slugInput.placeholder=slug;
-    slugPreview.textContent='/portfolio/'+s.category+'/'+slug;
+    slugPreview.textContent='/portfolio/'+resolveCategorySlugs(data).get(s.category)+'/'+slug+'/';
   }
   updateSlug();
   const l=el('label','Категория',panel),select=el('select',null,l);
   for(const [key,label] of Object.entries(data.categories)){const o=el('option',label,select);o.value=key;}
   select.value=s.category;select.onchange=()=>{s.category=select.value;folded.delete(s.category);updateSlug();change();drawMenu();};
   const tools=controls(panel);
-  button(tools,'+ Категория',()=>{const name=prompt('Название новой категории')?.trim();if(!name)return;
-    const key='cat-'+crypto.randomUUID();data.categories[key]=name;s.category=key;change();render();});
+  button(tools,'+ Категория',()=>{const key=createCategory();if(!key)return;
+    s.category=key;change();render();});
   button(tools,'Съёмку выше',()=>reorderShoots(index,index-1),index===0);
   button(tools,'Съёмку ниже',()=>reorderShoots(index,index+1),index===data.shoots.length-1);
   button(tools,'Удалить съёмку',()=>{if(!confirm('Убрать съёмку из портфолио при следующей публикации?'))return;

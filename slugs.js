@@ -16,3 +16,20 @@ function resolveSlugs(items) {
   }
   return result;
 }
+
+function resolveCategorySlugs(content) {
+  const entries = Object.entries(content.categories);
+  const stored = content.categorySlugs || {};
+  const result = new Map(), used = new Set(entries.map(([id])=>id));
+  for (const [id] of entries) if (!id.startsWith('cat-')) result.set(id,id);
+  const custom = entries.filter(([id])=>!result.has(id))
+    .sort(([a],[b])=>Number(Object.hasOwn(stored,b))-Number(Object.hasOwn(stored,a)));
+  for (const [id,label] of custom) {
+    const stem = shootSlug(stored[id] || label) || 'portfolio';
+    let slug = stem, n = 2;
+    while (used.has(slug)) slug = stem+'-'+n++;
+    used.add(slug);
+    result.set(id,slug);
+  }
+  return result;
+}

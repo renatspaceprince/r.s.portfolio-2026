@@ -803,5 +803,8 @@ const portfolioContent = {
       "experience": "За 5+ лет опыта поработал\nс такими проектами, как:",
       "clients": "MIXIT, Буквоед, Улыбка радуги, Пассворк, РЖД, Шоколадница, VOSQ, Доска треска, Alena Malygina, Правда севера, почтовая контора, roomi"
     }
+  },
+  "categorySlugs": {
+    "cat-77770b81-2c6e-40a5-9afd-43d7113eb5d7": "reportazh"
   }
 };

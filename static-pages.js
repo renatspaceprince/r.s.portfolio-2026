@@ -11,7 +11,7 @@ function buildStaticPages(template, content) {
   for(let i=0;i<contentKey.length;i++)version=Math.imul(version^contentKey.charCodeAt(i),16777619);
   template=template.replace(/src="\.\/content\.js(?:\?v=[a-z0-9]+)?"/, 'src="./content.js?v='+(version>>>0).toString(36)+'"');
   for (const {page,category,id} of seoRoutes(content)) {
-    const metadata = pageMetadata(content,page,category,id,renderer.slugs);
+    const metadata = pageMetadata(content,page,category,id,renderer.slugs,renderer.categorySlugs);
     const {pathname,url} = metadata;
     const filename = pathname.slice(1)+'index.html';
     if (files.has(filename)) throw Error('Дублирующийся адрес страницы: '+pathname);
