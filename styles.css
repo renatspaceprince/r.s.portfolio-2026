@@ -204,7 +204,8 @@ address { font-style: normal; }
   color: var(--muted);
 }
 .terms-back:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
-.more a { display: inline-block; margin-top: .625rem; }
+.more a { display:block; }
+.more a span { display:inline-block; margin-top:.625rem; }
 .more a:hover { text-decoration: underline; }
 
 .serif {

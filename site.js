@@ -13,12 +13,7 @@ const shootsById = new Map(shoots.map(shoot => [shoot.id, shoot]));
 const orderedIds = new Set([...allOrder, ...shootsById.keys()]);
 const allWorks = Array.from(orderedIds, id => shootsById.get(id)).filter(Boolean);
 
-const servicePreviews = {
-  personal: ['kristina-2-hd.jpg', 'personal-2-hd.jpg', 'kristina-3-hd.jpg', 'kristina-cover-hd.jpg'],
-  catalog: ['catalog-1-hd.jpg', 'catalog-2-hd.jpg', 'catalog-3-hd.jpg', 'catalog-4-hd.jpg'],
-  editorial: ['editorial-1-hd.jpg', 'editorial-2-hd.jpg', 'editorial-3-hd.jpg', 'editorial-4-hd.jpg'],
-  food: ['food-1-hd.jpg', 'food-2-hd.jpg', 'food-3-hd.jpg', 'food-4-hd.jpg'],
-};
+
 
 const selection = [
   ['personal', 'Заказать съёмку для себя / своего блога', 'Персональная съёмка'],
@@ -88,10 +83,12 @@ function shootNav(category, shoot, works) {
 }
 
 function previewStrip(category) {
-  return `<div class="more">
-    <div class="strip" aria-hidden="true">${servicePreviews[category].map(file => photo(file)).join('')}</div>
-    ${link(path('portfolio', category), 'см. больше')}
-  </div>`;
+  const files=servicePhotos(conditions,category);
+  if(!files.length)return '';
+  const destination=path('portfolio',categories[category] ? category : '');
+  return `<div class="more"><a href="${destination}" aria-label="Посмотреть съёмки: ${conditions[category].title.join(' ')}">
+    <div class="strip">${files.map(file=>photo(file)).join('')}</div><span>см. больше</span></a></div>`;
+
 }
 
 function photos(category, shoot, works, fromAll) {
@@ -277,7 +274,7 @@ async function render() {
   }
   if (page === 'terms') {
     upper = categoryNav(page, category);
-    if (categories[category] && servicePreviews[category]) lower = previewStrip(category);
+    if (category) lower = previewStrip(category);
     body = (category ? termsDetail(category) : termsOverview()) + bookingButton;
   }
 

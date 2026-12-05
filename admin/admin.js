@@ -315,6 +315,39 @@ function render() {
     button(c,'Убрать',()=>{frames.splice(i,1);s.frames=frames;if(!frames.includes(s.cover))s.cover=frames[0]||'';change();render();});
   });
 }
+function drawServicePhotos(panel,serviceId,serviceData){
+  const files=[...servicePhotos(data.conditions,serviceId)];
+  const save=()=>{serviceData.photos=files;change();render();};
+  el('h3','Фотографии в условиях',panel);
+  const label=el('label','Добавить фотографии',panel);
+  const upload=el('input',null,label);upload.type='file';upload.multiple=true;upload.accept='image/jpeg,image/png,image/webp';
+  async function importFiles(batch,index){
+    $('workspace').inert=true;
+    try {
+      const converted=[];
+      for(const file of batch){
+        if(!['image/jpeg','image/webp','image/png'].includes(file.type)||file.size>25*1024*1024)throw Error('Выберите JPEG, PNG или WebP до 25 МБ.');
+        converted.push(await asWebP(file));
+      }
+      const names=converted.map(blob=>{const key=crypto.randomUUID()+'.webp';photos[key]=blob;return key;});
+      files.splice(index,index===files.length?0:1,...names);
+      save();
+    }catch(err){status(err.message);}finally{$('workspace').inert=false;}
+  }
+  upload.onchange=()=>{if(upload.files.length)importFiles([...upload.files],files.length);};
+  const grid=el('div',null,panel);grid.className='grid';
+  files.forEach((name,index)=>{
+    const card=el('div',null,grid);card.className='card';card.dataset.frame=index;
+    const img=el('img',null,card);img.src=imageUrl(name);img.alt='Фото '+(index+1);img.draggable=false;
+    const grip=button(card,'⠿',()=>{});grip.className='grip';grip.ariaLabel='Переместить фото '+(index+1);
+    frameDrag(card,grip,index,(from,to)=>{move(files,from,to);save();});
+    const actions=controls(card),replace=el('input',null,actions);
+    replace.type='file';replace.accept=upload.accept;replace.hidden=true;
+    replace.onchange=()=>{if(replace.files.length)importFiles([...replace.files],index);};
+    button(actions,'Заменить',()=>replace.click());
+    button(actions,'Убрать',()=>{files.splice(index,1);save();});
+  });
+}
 function drawPrice(panel){
   const s=data.conditions[service];
   if(!s){el('p','В прайсе пока нет категорий.',panel);return;}
@@ -333,6 +366,7 @@ function drawPrice(panel){
   el('h3','Примечание',panel);
   field(panel,'Заголовок примечания',s.footerTitle,v=>s.footerTitle=v||null);
   field(panel,'Примечание · пустая строка разделяет абзацы',s.footer.join('\n\n'),v=>s.footer=v.split('\n\n'),true);
+  drawServicePhotos(panel,service,s);
   button(panel,'Удалить категорию прайса',()=>{
     if(!confirm('Удалить «'+s.title.join(' ')+'» из прайса при публикации?'))return;
     delete data.conditions[service];service=Object.keys(data.conditions)[0];change();render();
@@ -351,6 +385,7 @@ $('publish').onclick=async()=>{
     const parent=await api(repo+'/git/commits/'+base);
     const entries=[];
     const used=new Set(data.shoots.flatMap(s=>[s.cover,...(s.frames||[])]));
+    for(const service of Object.values(data.conditions))for(const file of service.photos || [])used.add(file);
     for(const page of Object.values(data.pages))used.add(page.image);
     const files=Object.entries(photos).filter(([name])=>used.has(name));
     for(const [i,[name,file]] of files.entries()){

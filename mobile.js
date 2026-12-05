@@ -29,7 +29,7 @@ function mobileTerms(category) {
     return `<details><summary><strong>${name}</strong>${price || ''}</summary><p>${serviceDescription(category,description)}</p></details>`;
   }).join('');
   return `<h1>${mobileServiceNames[category] || service.title.join(' ')}</h1><p>${service.intro}</p>${sections}<section>${service.footerTitle ? '<h2>'+service.footerTitle+'</h2>' : ''}${service.footer.map(t=>'<p>'+t+'</p>').join('')}</section>
-    ${categories[category] && servicePreviews[category] ? '<a class="strip" aria-label="Посмотреть съёмки" href="'+path('portfolio',category)+'">'+servicePreviews[category].map(f=>photo(f)).join('')+'</a>' : ''}${mobileOrder}`;
+    ${servicePhotos(conditions,category).length ? '<a class="strip" aria-label="Посмотреть съёмки" href="'+path('portfolio',categories[category] ? category : '')+'">'+servicePhotos(conditions,category).map(f=>photo(f)).join('')+'</a>' : ''}${mobileOrder}`;
 }
 
 function mobileMenu(group) {
