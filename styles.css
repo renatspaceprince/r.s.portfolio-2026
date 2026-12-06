@@ -360,6 +360,15 @@ address { font-style: normal; }
   font-size: calc(1.25rem - var(--type-reduction));
 }
 .view { border: 0; background: transparent; color: inherit; font: inherit; padding: .25em 0; cursor: pointer; }
+.shoot-heading {
+  width: 77.3889%;
+  margin: 0 auto 1.25rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.shoot-heading h1 { font-size: 2.75rem; line-height: 1.06; }
+.shoot-heading p { margin-top: .55rem; font-size: 1.125rem; color: #595959; }
+.shoot-heading + .shoot-grid { margin-top: 0; }
 .photos[data-columns="1"] { grid-template-columns: minmax(0,1fr); }
 .photos[data-columns="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .photos > * { aspect-ratio: 557 / 731; }

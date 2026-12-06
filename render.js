@@ -104,13 +104,15 @@ function createRenderer(contentData, rootPath, images = {}) {
     const nav = list('Разделы портфолио', 'portfolio-footer',
       sections.map(([id, label]) => link(path('portfolio', id), label)).join('') +
       '<a class="portfolio-terms m-action" href="'+termsPath+'">перейти к&nbsp;условиям</a>');
-    const covers = items => items.map((item, index) => `<a class="cover" href="${path('portfolio', item.category, item.id)}" ${all ? 'data-from-all' : ''}
-      aria-label="${categories[item.category]} · ${item.name}">${photo(item.cover, '', index > 1)}<span class="cover-name">${item.name}</span></a>`).join('');
+    const covers = items => items.map((item, index) => `<a class="cover" href="${path('portfolio', item.category, item.id)}"${all ? ' data-from-all' : ''} aria-label="${categories[item.category]} · ${item.name}">${photo(item.cover, '', index > 1)}<span class="cover-name">${item.name}</span></a>`).join('');
     if (shoot) {
       const relatedTitles = { catalog: 'другие каталожные съёмки', editorial: 'другие имиджевые съёмки', food: 'другие фуд-съёмки', personal: 'другие персональные / контент съёмки' };
       const relatedTitle = all ? 'другие съёмки' : relatedTitles[category] || 'другие съёмки';
       const others = (all ? allWorks : works).filter(item => item.id !== shoot.id);
-      return `<h1 class="visually-hidden">${shoot.name}</h1>
+      const description = shoot.description?.trim();
+      return `<header class="shoot-heading">
+          <h1 class="serif">${shoot.name}</h1>${description ? '<p>'+lineBreaks(description)+'</p>' : ''}
+        </header>
         <div class="photos shoot-grid" data-shoot="${shoot.id}">
           ${(shoot.frames || [shoot.cover]).map((file, index) => `<button type="button" class="frame-open" aria-haspopup="dialog">${photo(file, shoot.name + ', кадр ' + (index + 1), index > 1)}</button>`).join('')}
         </div>

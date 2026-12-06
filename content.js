@@ -30,7 +30,9 @@ const portfolioContent = {
     {
       "id": "editorial-01",
       "category": "editorial",
-      "name": "Cheesy x Малиновое поле",
+      "name": "CHEESY × «Малиновое поле»",
+      "slug": "cheesy-x-malinovoe-pole",
+      "description": "Промосъёмка к итальянскому гастроужину в Архангельске. В кадрах мы передали настроение будущего ужина — лёгкую романтику итальянской деревни и ощущение, что никуда не нужно спешить.",
       "cover": "all-2-hd.jpg"
     },
     {

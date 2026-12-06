@@ -115,7 +115,7 @@ function describeChanges(target, before, after){
       }
       const details=el('details',null,target);
       el('summary',heading,details);
-      const labels={category:'Категория',name:'Название',slug:'Адрес',cover:'Обложка',frames:'Кадры',title:'Заголовок',intro:'Стоимость и вводный текст',sections:'Условия',footer:'Примечание',footerTitle:'Заголовок примечания',photos:'Фотографии'};
+      const labels={category:'Категория',name:'Название',description:'Описание съёмки',slug:'Адрес',cover:'Обложка',frames:'Кадры',title:'Заголовок',intro:'Стоимость и вводный текст',sections:'Условия',footer:'Примечание',footerTitle:'Заголовок примечания',photos:'Фотографии'};
       for(const field of new Set([...Object.keys(old),...Object.keys(now)])){
         if(same(old[field],now[field]))continue;
         if(['photos','frames'].includes(field)){
@@ -453,10 +453,12 @@ function render() {
   const index=data.shoots.findIndex(s=>s.id===selected),s=data.shoots[index];
   if(!s)return;
   const title=el('h2',s.name,panel);
-  field(panel,'Название в списке',s.name,v=>{
+  field(panel,'Название съёмки',s.name,v=>{
     if(!s.slug && published.shoots.some(shoot=>shoot.id===s.id))s.slug=resolveSlugs(data.shoots).get(s.id);
     s.name=v;title.textContent=v||'Без названия';updateSlug();drawMenu();
   });
+  field(panel,'Описание съёмки',s.description,v=>{s.description=v;},true)
+    .placeholder='Короткий текст над фотографиями';
   const slugInput=field(panel,'Адрес съёмки',s.slug || '',v=>{s.slug=v;updateSlug();});
   const slugPreview=el('small','',panel);
   function updateSlug(){

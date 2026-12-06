@@ -66,7 +66,7 @@ function pageMetadata(content, page, category, id, slugs = resolveSlugs(content.
       if (series>1) caseName += ' · серия '+series;
     }
     title = shoot ? caseName+' — '+kind : (category ? kind+' — портфолио' : 'Портфолио фотографа в Архангельске')+' — '+name;
-    description = shoot ? caseName+'. '+kind+' в портфолио фотографа '+name+'. Галерея кадров и похожие проекты.'
+    description = shoot ? seoText(shoot.description) || caseName+'. '+kind+' в портфолио фотографа '+name+'. Галерея кадров и похожие проекты.'
       : category ? kind+'. Избранные серии и примеры работ фотографа '+name+'.'
         : 'Избранные коммерческие и персональные фотосъёмки '+name+'. Каталоги, рекламные серии, еда и портреты.';
   }

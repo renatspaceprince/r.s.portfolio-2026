@@ -45,7 +45,10 @@ body:has(.m-menu[open]) { overflow:hidden; }
 .m-menu footer button { width:100%; }
 .m-menu footer .contact-links { margin-top:12px; }
 .m-portfolio main { padding-top:8px; }
-.m-portfolio h1:not(:has(+ .shoot-grid)) { position:static; width:auto; height:auto; clip-path:none; overflow:visible; white-space:normal; font-size:30px; margin-bottom:8px; }
+.m-portfolio main > h1.visually-hidden { position:static; width:auto; height:auto; clip-path:none; overflow:visible; white-space:normal; font-size:30px; margin-bottom:8px; }
+.m-portfolio .shoot-heading { width:100%; margin:0 0 16px; text-transform:none; }
+.m-portfolio .shoot-heading h1 { font-size:clamp(28px,8vw,36px); font-family:"Noto Serif Local",Georgia,serif; font-weight:400; letter-spacing:-.02em; }
+.m-portfolio .shoot-heading p { margin-top:8px; font-size:16px; }
 .m-portfolio .photos { width:100%; margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .m-portfolio .photos > * { aspect-ratio:175/225; }
 .m-terms main { display:grid; gap:16px; font-size:17px; line-height:1.38; }
@@ -68,7 +71,6 @@ body:has(.m-menu[open]) { overflow:hidden; }
   .m-menu nav { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
 }
 .mobile-page button { text-transform:inherit; }
-.m-portfolio h1:has(+ .shoot-grid) { text-transform:none; }
 .m-about-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .m-about-actions .action-label { min-width:0; white-space:nowrap; }
 .m-about-actions.two-lines .action-label > span { display:block; }
