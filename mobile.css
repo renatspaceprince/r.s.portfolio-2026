@@ -1,5 +1,7 @@
+:root { --mobile-heading-font: Inter,Arial,sans-serif; }
 .mobile-page { --pad: 16px; text-transform:lowercase; background: white; color: #111; min-height: 100dvh; }
-.mobile-page :is(h1,h2,strong,.m-bar) { font-family: Inter,Arial,sans-serif; }
+.mobile-page :is(h1,h2,strong,.m-bar), .serif, #booking h2 { font-family:var(--mobile-heading-font); }
+.serif { font-stretch:normal; font-variation-settings:normal; }
 .mobile-page button { font: inherit; cursor: pointer; }
 .m-bar,.m-menu header { display:flex; align-items:center; justify-content:space-between; padding:0 12px 0 var(--pad); height:clamp(44px,8dvh,64px); flex:none; font-size:20px; font-weight:500; }
 .m-bar button,.m-menu header button { display:grid; align-content:center; justify-items:center; gap:5px; width:48px; height:100%; background:none; border:none; color:inherit; }
@@ -38,7 +40,7 @@ body:has(.m-menu[open]) { overflow:hidden; }
 .m-menu header { padding:0; font-size:22px; }
 .m-menu header strong { font-weight:400; }
 .m-menu header button { font-size:30px; }
-.m-menu nav :is(a,button) { display:flex; justify-content:space-between; align-items:center; width:100%; border:0; border-bottom:1px solid #ddd; background:white; color:inherit; padding:min(1.6dvh,13px) 0; text-align:left; font:400 clamp(19px,min(8vw,4.1dvh),32px)/1.05 Inter,Arial,sans-serif; letter-spacing:-.045em; }
+.m-menu nav :is(a,button) { display:flex; justify-content:space-between; align-items:center; width:100%; border:0; border-bottom:1px solid #ddd; background:white; color:inherit; padding:min(1.6dvh,13px) 0; text-align:left; font:400 clamp(19px,min(8vw,4.1dvh),32px)/1.05 var(--mobile-heading-font); letter-spacing:-.045em; }
 
 .m-menu nav :is(a,button)::after { font-size:19px; font-weight:400; }
 .m-menu footer { margin-top:auto; }
@@ -47,7 +49,7 @@ body:has(.m-menu[open]) { overflow:hidden; }
 .m-portfolio main { padding-top:8px; }
 .m-portfolio main > h1.visually-hidden { position:static; width:auto; height:auto; clip-path:none; overflow:visible; white-space:normal; font-size:30px; margin-bottom:8px; }
 .m-portfolio .shoot-heading { width:100%; margin:0 0 16px; text-transform:none; }
-.m-portfolio .shoot-heading h1 { font-size:clamp(28px,8vw,36px); font-family:"Noto Serif Local",Georgia,serif; font-weight:400; letter-spacing:-.02em; }
+.m-portfolio .shoot-heading h1 { font-size:clamp(28px,8vw,36px); font-weight:400; }
 .m-portfolio .shoot-heading p { margin-top:8px; font-size:16px; }
 .m-portfolio .photos { width:100%; margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .m-portfolio .photos > * { aspect-ratio:175/225; }
